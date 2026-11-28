@@ -11,8 +11,7 @@ from dash import Input, Output, State, dcc, html
 from dash_utils.ufs import nome_uf
 from dash_utils.perf import etapa, medir_callback
 
-from utils.eda import MAPA_FAIXA_5, ORDEM_FAIXAS
-
+from dash_utils.config_dash import MAPA_FAIXA_5, ORDEM_FAIXAS
 
 DISCIPLINAS = {
     "Redação": "REDACAO",

@@ -5,8 +5,5 @@ numpy==2.3.5
 geopandas==1.2.0
 pyarrow==26.0.1
 scipy==1.17.1
-statsmodels==0.15.0
-matplotlib==3.10.9
-seaborn==0.13.2
-ipython==9.17.1
+psutil>=5.9,<8
 gunicorn==27.0.1

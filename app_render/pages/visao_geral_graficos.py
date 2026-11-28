@@ -1,6 +1,25 @@
 #visao_geral_graficos.py
+import os
+import psutil
+
 import pandas as pd
 import plotly.express as px
+'''
+add bloco de analise de memoria ram
+'''
+
+_PROCESSO = psutil.Process(os.getpid())
+_RAM_LOG_ATIVO = os.environ.get("ENEM_RAM_LOG", "0") == "1"
+
+
+def _registrar_memoria(etapa):
+    """Registra RSS/USS somente quando ENEM_RAM_LOG=1."""
+    if not _RAM_LOG_ATIVO:
+        return
+    memoria = _PROCESSO.memory_full_info()
+    rss = memoria.rss / (1024 ** 2)
+    uss = memoria.uss / (1024 ** 2)
+    print(f"[MEMORIA] {etapa} | RSS={rss:.1f} MB | USS={uss:.1f} MB", flush=True)
 
 
 def _media_estadual_ponderada(df, coluna_media, coluna_validos, anos=None):
@@ -89,7 +108,11 @@ def criar_grafico_area_selecionada(registros, disciplina, comparacao):
 
 
 def criar_graficos(dados):
+    _registrar_memoria("Visão Geral | entrada criar_graficos")
+
     painel = dados["painel"].copy()
+    _registrar_memoria("Visão Geral | após cópia do painel")
+
     painel["ano"] = pd.to_numeric(painel["ano"], errors="coerce")
     graficos = {}
 
@@ -127,11 +150,17 @@ def criar_graficos(dados):
             - participacao_anual["publica"]
             - participacao_anual["privada"]
     )
+    _registrar_memoria(
+        "Visão Geral | após conversões e agregação participacao_anual"
+    )
 
     from plotly.subplots import make_subplots
     import plotly.graph_objects as go
 
+    _registrar_memoria("Visão Geral | após importações do gráfico participação")
+
     fig_participacao = make_subplots(specs=[[{"secondary_y": True}]])
+    _registrar_memoria("Visão Geral | após make_subplots")
     series = [
         ("total", "Total de participantes", "#1f2937"),
         ("publica", "Participantes da rede pública", "#2474a6"),
@@ -151,6 +180,7 @@ def criar_graficos(dados):
             ),
             secondary_y=False,
         )
+        _registrar_memoria(f"Visão Geral | após adicionar série {nome}")
 
 
 
@@ -170,6 +200,7 @@ def criar_graficos(dados):
         secondary_y=False,
     )
     graficos["participacao"] = fig_participacao
+    _registrar_memoria("Visão Geral | gráfico participação")
 
     # Redação: cálculo ponderado e separação por escala
     redacao_anual = _media_estadual_ponderada(
@@ -198,6 +229,7 @@ def criar_graficos(dados):
         showlegend=False
     )
     graficos["redacao_antiga"] = fig_redacao_antiga
+    _registrar_memoria("Visão Geral | gráfico redação antiga")
 
     redacao_nova = redacao_anual[redacao_anual["ano"] >= 2009].copy()
     fig_redacao_nova = px.line(
@@ -222,6 +254,7 @@ def criar_graficos(dados):
         showlegend=False
     )
     graficos["redacao_nova"] = fig_redacao_nova
+    _registrar_memoria("Visão Geral | gráfico redação nova")
 
     # Prova objetiva: modelo antigo
     objetiva_anual = _media_estadual_ponderada(
@@ -252,6 +285,7 @@ def criar_graficos(dados):
         showlegend=False
     )
     graficos["objetiva"] = fig_objetiva
+    _registrar_memoria("Visão Geral | gráfico prova objetiva")
 
     # Quatro áreas: novo modelo
     disciplinas = {
@@ -303,12 +337,14 @@ def criar_graficos(dados):
         legend=dict(title="Área de conhecimento", orientation="h", y=-0.22)
     )
     graficos["areas"] = fig_areas
+    _registrar_memoria("Visão Geral | gráfico desempenho por área")
 
 
     # --------------------------------------------------
     # DESEMPENHO POR DEPENDÊNCIA ADMINISTRATIVA
     # --------------------------------------------------
 
+    _registrar_memoria("Visão Geral | antes da preparação de grupo")
     grupo = dados["grupo"].copy()
     grupo["ano"] = pd.to_numeric(grupo["ano"], errors="coerce")
     grupo["n_validos"] = pd.to_numeric(grupo["n_validos"], errors="coerce")
@@ -346,6 +382,7 @@ def criar_graficos(dados):
             notas_validas=("n_validos", "sum")
         )
     )
+    _registrar_memoria("Visão Geral | após agregação inicial de grupo escolar")
 
     def agregar_dependencia(categorias, rotulos, disciplinas_validas, periodo):
         """Agrega médias por ano/disciplina a partir da base pré-agregada."""
@@ -452,6 +489,7 @@ def criar_graficos(dados):
             line_dash="categoria",
             line_dash_map={"Público": "solid", "Privado": "dash"}
         )
+        _registrar_memoria(f"Visão Geral | público x privado | redação {periodo}")
         if periodo == "antigo":
             graficos["pp_provas_antigo"] = criar_grafico_dependencia(
                 prova,
@@ -471,6 +509,7 @@ def criar_graficos(dados):
     graficos["pp_areas"] = criar_grafico_area_selecionada(
         graficos["pp_areas_dados"], "CN", "publico_privado"
     )
+    _registrar_memoria("Visão Geral | gráficos público x privado")
 
     # Comparação somente entre as três redes públicas.
     comparacao_publicas_antiga = agregar_dependencia(
@@ -504,6 +543,7 @@ def criar_graficos(dados):
             cores_redes_publicas,
             escala
         )
+        _registrar_memoria(f"Visão Geral | redes públicas | redação {periodo}")
         if periodo == "antigo":
             graficos["redes_provas_antigo"] = criar_grafico_dependencia(
                 prova,
@@ -521,5 +561,7 @@ def criar_graficos(dados):
     graficos["redes_areas"] = criar_grafico_area_selecionada(
         graficos["redes_areas_dados"], "CN", "redes_publicas"
     )
+    _registrar_memoria("Visão Geral | gráficos redes públicas")
 
+    _registrar_memoria("Visão Geral | fim de criar_graficos")
     return graficos

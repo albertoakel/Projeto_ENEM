@@ -3,9 +3,7 @@
 
 import numpy as np
 import pandas as pd
-import plotly.express as px
 import plotly.graph_objects as go
-import statsmodels.api as sm
 
 from dash import Input, Output, State, dcc, html, no_update
 from dash_utils.ufs import nome_uf
@@ -416,27 +414,103 @@ def _regressao(x, y):
     return ajustados, float(coef[0]), float(r2)
 
 
+class _ResultadoOLSLeve:
+    """Resultado mínimo compatível com os atributos usados na página."""
+
+    def __init__(self, params, pvalues, rsquared):
+        self.params = params
+        self.pvalues = pvalues
+        self.rsquared = float(rsquared)
+
+    def predict(self, exog):
+        if isinstance(exog, pd.DataFrame):
+            matriz = exog.loc[:, self.params.index].to_numpy(dtype=float)
+        else:
+            matriz = np.asarray(exog, dtype=float)
+        return matriz @ self.params.to_numpy(dtype=float)
+
+
+def _ajustar_ols_leve(endog, exog):
+    """Ajusta OLS com NumPy e calcula p-valores t sem importar statsmodels."""
+    from scipy.special import stdtr
+
+    if not isinstance(exog, pd.DataFrame):
+        raise TypeError("exog deve ser um DataFrame para preservar os nomes dos coeficientes")
+
+    matriz = exog.to_numpy(dtype=float)
+    y = np.asarray(endog, dtype=float).reshape(-1)
+    validos = np.isfinite(y) & np.isfinite(matriz).all(axis=1)
+    matriz = matriz[validos]
+    y = y[validos]
+    nomes = list(exog.columns)
+
+    if len(y) == 0:
+        raise ValueError("Não há observações válidas para ajustar o modelo OLS")
+
+    # A pseudoinversa via SVD acompanha a solução de mínimos quadrados
+    # usada pelo OLS e evita formar explicitamente X'X.
+    pinv = np.linalg.pinv(matriz, rcond=1e-15)
+    beta = pinv @ y
+    ajustados = matriz @ beta
+    residuos = y - ajustados
+    rank = int(np.linalg.matrix_rank(matriz))
+    graus_liberdade = len(y) - rank
+
+    ss_res = float(residuos @ residuos)
+    ss_tot = float(np.sum((y - y.mean()) ** 2))
+    r2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else np.nan
+
+    if graus_liberdade > 0:
+        mse = ss_res / graus_liberdade
+        cov = (pinv @ pinv.T) * mse
+        erros_padrao = np.sqrt(np.clip(np.diag(cov), 0.0, None))
+        t_values = np.divide(
+            beta, erros_padrao,
+            out=np.full(beta.shape, np.nan, dtype=float),
+            where=erros_padrao > 0,
+        )
+        p_values = 2.0 * stdtr(graus_liberdade, -np.abs(t_values))
+        p_values[(erros_padrao == 0) & (beta != 0)] = 0.0
+    else:
+        p_values = np.full(beta.shape, np.nan, dtype=float)
+
+    return _ResultadoOLSLeve(
+        params=pd.Series(beta, index=nomes, dtype=float),
+        pvalues=pd.Series(p_values, index=nomes, dtype=float),
+        rsquared=r2,
+    )
+
+
 def _regressao_periodo(parte):
-    """Regressão linear simples para um dos períodos da Redação."""
+    """Regressão linear simples com NumPy/SciPy, sem dependência de statsmodels."""
     parte = parte.dropna(subset=["ano", "media"]).sort_values("ano")
     if len(parte) < 3 or parte["ano"].nunique() < 2:
         return None
-    X = sm.add_constant(parte["ano"].astype(float))
-    modelo = sm.OLS(parte["media"].astype(float), X).fit()
+
+    anos = parte["ano"].astype(float)
+    # Centralizar o ano melhora o condicionamento numérico; a inclinação
+    # anual e os valores ajustados permanecem os mesmos.
+    X = pd.DataFrame({
+        "const": 1.0,
+        "ano": anos - float(anos.min()),
+    }, index=parte.index)
+    modelo = _ajustar_ols_leve(parte["media"].astype(float), X)
     return modelo, modelo.predict(X)
 
 
 def _modelo_redacao_dummy(parte):
-    """OLS: nota ~ ano + pos_2009; estima tendência comum e degrau de nível."""
+    """OLS: nota ~ ano + pos_2009, sem importar statsmodels."""
     df = parte.dropna(subset=["ano", "media"]).copy()
     if len(df) < 4 or df["ano"].nunique() < 3 or not df["ano"].ge(2009).any():
         return None
+
+    anos = df["ano"].astype(float)
     X = pd.DataFrame({
-        "ano": df["ano"].astype(float),
+        "const": 1.0,
+        "ano": anos - 2000.0,
         "pos_2009": df["ano"].ge(2009).astype(int),
     }, index=df.index)
-    X = sm.add_constant(X)
-    modelo = sm.OLS(df["media"].astype(float), X).fit()
+    modelo = _ajustar_ols_leve(df["media"].astype(float), X)
     df["ajustada_dummy"] = modelo.predict(X)
     return modelo, df
 
@@ -1227,7 +1301,7 @@ def registrar_callbacks_analise(app, carregar_dados):
                 painel, grupo, codigos, ano, dependencia, disciplina,
                 nomes_selecionados, referencia, serie_participantes=serie_part,
             )
-        with etapa("análise: dispersão + regressão (statsmodels)"):
+        with etapa("análise: dispersão + regressão"):
             dispersao_resultado = _figura_dispersao(
                 painel, grupo, ano, dependencia, disciplina, nomes,
                 codigos_destaque=codigos,
