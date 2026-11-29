@@ -16,6 +16,7 @@
 # Arquivos locais
 notebook/anaconda_projects/
 
+
 # Experimentos e backups
 sandbox/
 /dash/sandbox/
@@ -104,4 +105,5 @@ data/metadata/auditoria_*.csv
 !docs/**/*.html
 
 #outros
+app_render_dev/
 *.zip
