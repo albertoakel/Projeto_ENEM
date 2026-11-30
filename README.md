@@ -128,6 +128,8 @@ A aplicação utiliza os produtos da camada Consumo e arquivos geográficos muni
 
 Há mecanismos de cache e instrumentação de desempenho para reduzir carregamentos repetidos e acompanhar a execução.
 
+#### [Abrir aplicação web experimental ↗](https://dashboard-enem-rrrb.onrender.com/)
+
 ## Tecnologias
 
 - Python
