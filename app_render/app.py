@@ -1,4 +1,4 @@
-# update: 22/12/2026 - 11:31 (UTC-3)
+# update: 23/12/2026 - 18:47 (UTC-3)
 """Dashboard ENEM — Fase 2.
 
 Aplicação única com navegação entre as três páginas analíticas.
@@ -39,7 +39,8 @@ _registrar_marco_bootstrap("01 | ambiente configurado, antes de importar Pandas"
 
 import pandas as pd
 _registrar_marco_bootstrap("02 | após import Pandas")
-from dash import Dash, Input, Output, State, dcc, html
+from dash import Dash, Input, Output, State, ctx, dcc, html
+from dash.exceptions import PreventUpdate
 _registrar_marco_bootstrap("03 | após import Dash")
 
 
@@ -162,23 +163,23 @@ from dash_utils.territorio import (
 registrar_marco("05 | após importar módulos e dados da Página 1")
 
 
-def criar_pagina1() -> html.Div:
+def criar_pagina1(uf_sel: str, ref_sel: str) -> html.Div:
     """Cria a estrutura inicial da Página 1 ao entrar nela pela navegação."""
-    LOG.info("PÁGINA 01 | montando página | UF=%s | referência=%s", UF_PADRAO, REF_PADRAO)
-    with etapa("P1 | carregar participação municipal", uf=UF_PADRAO, referencia=REF_PADRAO):
-        base = carregar_base_participacao_municipal(UF_PADRAO, REF_PADRAO)
-    with etapa("P1 | carregar malha municipal", uf=UF_PADRAO):
-        malha, geojson = carregar_malha_municipal(UF_PADRAO)
-    with etapa("P1 | carregar participação e acesso", uf=UF_PADRAO, referencia=REF_PADRAO):
-        base_acesso = carregar_base_acesso_anual(UF_PADRAO, REF_PADRAO)
+    LOG.info("PÁGINA 01 | montando página | UF=%s | referência=%s", uf_sel, ref_sel)
+    with etapa("P1 | carregar participação municipal", uf=uf_sel, referencia=ref_sel):
+        base = carregar_base_participacao_municipal(uf_sel, ref_sel)
+    with etapa("P1 | carregar malha municipal", uf=uf_sel):
+        malha, geojson = carregar_malha_municipal(uf_sel)
+    with etapa("P1 | carregar participação e acesso", uf=uf_sel, referencia=ref_sel):
+        base_acesso = carregar_base_acesso_anual(uf_sel, ref_sel)
 
     conteudo_inicial = criar_layout_pagina1(
         base=base,
         malha=malha,
         geojson=geojson,
         base_acesso=base_acesso,
-        uf=UF_PADRAO,
-        referencia=REF_PADRAO,
+        uf=uf_sel,
+        referencia=ref_sel,
     )
     anos = sorted(
         pd.to_numeric(base["ano"], errors="coerce")
@@ -203,7 +204,7 @@ def criar_pagina1() -> html.Div:
                                     {"label": f"{nome_uf(uf)} ({uf})", "value": uf}
                                     for uf in UFS_DISPONIVEIS
                                 ],
-                                value=UF_PADRAO,
+                                value=uf_sel,
                                 clearable=False,
                             ),
                         ],
@@ -218,7 +219,7 @@ def criar_pagina1() -> html.Div:
                                     {"label": "Município da escola (ESC)", "value": "ESC"},
                                     {"label": "Local de prova (PROVA)", "value": "PROVA"},
                                 ],
-                                value=REF_PADRAO,
+                                value=ref_sel,
                                 clearable=False,
                             ),
                         ],
@@ -282,12 +283,12 @@ from pages.pagina2_layout import criar_layout_pagina2
 registrar_marco("06 | após importar módulos da Página 2")
 
 
-def criar_pagina2() -> html.Div:
+def criar_pagina2(uf_sel: str, ref_sel: str) -> html.Div:
     """Carrega as fontes e monta a Página 2 somente quando ela é aberta."""
-    LOG.info("PÁGINA 02 | montando página | UF=%s | referência=%s", UF_PADRAO, REF_PADRAO)
-    with etapa("P2 | carregar fontes", uf=UF_PADRAO, referencia=REF_PADRAO):
-        grupo, dsp = carregar_fontes(UF_PADRAO, REF_PADRAO)
-        anos = anos_referencia(UF_PADRAO, REF_PADRAO)
+    LOG.info("PÁGINA 02 | montando página | UF=%s | referência=%s", uf_sel, ref_sel)
+    with etapa("P2 | carregar fontes", uf=uf_sel, referencia=ref_sel):
+        grupo, dsp = carregar_fontes(uf_sel, ref_sel)
+        anos = anos_referencia(uf_sel, ref_sel)
 
     ano_padrao = anos[-1] if anos else 2023
     disciplina_padrao = "MT"
@@ -297,8 +298,8 @@ def criar_pagina2() -> html.Div:
     conteudo_inicial = criar_layout_pagina2(
         grupo=grupo,
         dsp=dsp,
-        uf=UF_PADRAO,
-        referencia=REF_PADRAO,
+        uf=uf_sel,
+        referencia=ref_sel,
         ano=ano_padrao,
         disciplina=disciplina_padrao,
     )
@@ -328,7 +329,7 @@ def criar_pagina2() -> html.Div:
                                     {"label": f"{nome_uf(uf)} ({uf})", "value": uf}
                                     for uf in UFS_DISPONIVEIS
                                 ],
-                                value=UF_PADRAO,
+                                value=uf_sel,
                                 clearable=False,
                             ),
                         ],
@@ -343,7 +344,7 @@ def criar_pagina2() -> html.Div:
                                     {"label": "Município da escola (ESC)", "value": "ESC"},
                                     {"label": "Local de prova (PROVA)", "value": "PROVA"},
                                 ],
-                                value=REF_PADRAO,
+                                value=ref_sel,
                                 clearable=False,
                             ),
                         ],
@@ -609,18 +610,18 @@ def limpar_cache_pagina(pagina: str) -> None:
 
 
 
-def criar_pagina3() -> html.Div:
+def criar_pagina3(uf_sel: str, ref_sel: str) -> html.Div:
     """Carrega e monta a Página 3 apenas quando ela é selecionada."""
-    LOG.info("PÁGINA 03 | montando página | UF=%s | referência=%s", UF_PADRAO, REF_PADRAO)
-    with etapa("P3 | carga inicial das análises", uf=UF_PADRAO, referencia=REF_PADRAO):
-        dados = carregar_analises_p3(UF_PADRAO, REF_PADRAO)
+    LOG.info("PÁGINA 03 | montando página | UF=%s | referência=%s", uf_sel, ref_sel)
+    with etapa("P3 | carga inicial das análises", uf=uf_sel, referencia=ref_sel):
+        dados = carregar_analises_p3(uf_sel, ref_sel)
 
     anos = dados.get("anos", [])
     disciplinas_disponiveis = dados.get("disciplinas", [])
     if not anos or not disciplinas_disponiveis:
         raise RuntimeError(
-            f"Não há dados elegíveis a partir de 2009 para UF={UF_PADRAO} "
-            f"e referência={REF_PADRAO}."
+            f"Não há dados elegíveis a partir de 2009 para UF={uf_sel} "
+            f"e referência={ref_sel}."
         )
 
     ano_padrao = int(anos[-1])
@@ -630,8 +631,8 @@ def criar_pagina3() -> html.Div:
     criar_layout, _ = _obter_modulos_visuais_p3()
     conteudo_inicial = criar_layout(
         dados,
-        UF_PADRAO,
-        REF_PADRAO,
+        uf_sel,
+        ref_sel,
         ano_padrao,
         disciplina_padrao,
     )
@@ -652,7 +653,7 @@ def criar_pagina3() -> html.Div:
                                     {"label": f"{nome_uf(uf)} ({uf})", "value": uf}
                                     for uf in UFS_DISPONIVEIS
                                 ],
-                                value=UF_PADRAO,
+                                value=uf_sel,
                                 clearable=False,
                             ),
                         ],
@@ -667,7 +668,7 @@ def criar_pagina3() -> html.Div:
                                     {"label": "Município da escola (ESC)", "value": "ESC"},
                                     {"label": "Local de prova (PROVA)", "value": "PROVA"},
                                 ],
-                                value=REF_PADRAO,
+                                value=ref_sel,
                                 clearable=False,
                             ),
                         ],
@@ -791,6 +792,12 @@ app.layout = html.Div(
             },
         ),
         dcc.Store(id="pagina-anterior-store", data="pagina1", storage_type="memory"),
+        # Filtros compartilhados entre as páginas (mantidos na aba do navegador).
+        dcc.Store(
+            id="filtros-globais",
+            data={"uf": UF_PADRAO, "referencia": REF_PADRAO},
+            storage_type="session",
+        ),
     ],
     className="dashboard-shell",
     style={
@@ -815,14 +822,41 @@ registrar_callbacks_p3(app, carregar_analises_p3)
 registrar_marco("09 | após registrar callbacks das três páginas")
 
 
+def registrar_sincronizacao(prefixo: str) -> None:
+    """Grava no Store o filtro que mudou na página de prefixo informado."""
+
+    @app.callback(
+        Output("filtros-globais", "data", allow_duplicate=True),
+        Input(f"{prefixo}-uf", "value"),
+        Input(f"{prefixo}-referencia", "value"),
+        State("filtros-globais", "data"),
+        prevent_initial_call=True,
+    )
+    def salvar_filtros(uf, referencia, filtros):
+        # Na montagem da página não há um único filtro alterado: não gravar,
+        # para não sobrescrever a escolha do usuário.
+        if len(ctx.triggered_prop_ids) != 1:
+            raise PreventUpdate
+        campo = next(iter(ctx.triggered_prop_ids.values())).rsplit("-", 1)[1]
+        valor = {"uf": uf, "referencia": referencia}[campo]
+        if valor is None:
+            raise PreventUpdate
+        return {**(filtros or {}), campo: valor}
+
+
+for _prefixo in ("p1t", "p2", "p3"):
+    registrar_sincronizacao(_prefixo)
+
+
 @app.callback(
     Output("conteudo-pagina", "children"),
     Output("pagina-anterior-store", "data"),
     Input("navegacao-paginas", "value"),
     State("pagina-anterior-store", "data"),
+    State("filtros-globais", "data"),
 )
 @medir_callback("navegar_pagina")
-def navegar_pagina(pagina: str, pagina_anterior: str | None):
+def navegar_pagina(pagina: str, pagina_anterior: str | None, filtros: dict | None):
     """Libera caches transitórios e reutiliza os dados principais já preparados."""
     if pagina_anterior and pagina_anterior != pagina:
         with etapa(
@@ -832,13 +866,21 @@ def navegar_pagina(pagina: str, pagina_anterior: str | None):
         ):
             limpar_cache_pagina(pagina_anterior)
 
+    filtros = filtros or {}
+    uf = filtros.get("uf")
+    if uf not in UFS_DISPONIVEIS:
+        uf = UF_PADRAO
+    referencia = filtros.get("referencia")
+    if referencia not in ("ESC", "PROVA"):
+        referencia = REF_PADRAO
+
     if pagina == "pagina2":
-        conteudo = criar_pagina2()
+        conteudo = criar_pagina2(uf, referencia)
     elif pagina == "pagina3":
-        conteudo = criar_pagina3()
+        conteudo = criar_pagina3(uf, referencia)
     else:
         pagina = "pagina1"
-        conteudo = criar_pagina1()
+        conteudo = criar_pagina1(uf, referencia)
     return conteudo, pagina
 
 
