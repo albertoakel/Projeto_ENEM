@@ -18,6 +18,10 @@ A preparação reproduz o formato aprovado nos diagnósticos: projeção das
 colunas do dashboard, RESIDENCIA -> ESC, separação ESC/PROVA, Row Groups de
 100.000 linhas, compressão Snappy e dictionary encoding. Não aplica downcast;
 o downcast continua sendo responsabilidade do loader durante a leitura.
+
+
+Execução:
+ARROW_DEFAULT_MEMORY_POOL=system python preparar_consumo_dashboard.py --uf PA --force
 """
 
 from __future__ import annotations
@@ -41,12 +45,14 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from dash_utils.features_names import COLUNAS, LAYOUT_OTIMIZADO, NOMES_ARQUIVOS
+from dash_utils.features_names import (
+    CANDIDATAS_DICIONARIO, COLUNAS, LAYOUT_OTIMIZADO, NOMES_ARQUIVOS,
+)
 from dash_utils.ufs import UFS
 
 
 LOG = logging.getLogger("preparar_consumo_dashboard")
-VERSAO_PREPARADOR = "1.1.0"
+VERSAO_PREPARADOR = "1.2.0"
 ROW_GROUP_SIZE = 100_000
 REFERENCIAS = ("ESC", "PROVA")
 BASES = tuple(NOMES_ARQUIVOS)
@@ -129,10 +135,20 @@ def estado_saida(source_dir: Path, uf: str) -> tuple[bool, list[Path], Path]:
     if manifesto.is_file():
         try:
             dados = json.loads(manifesto.read_text(encoding="utf-8"))
+            config = dados.get("configuracao", {})
             manifesto_valido = (
                 dados.get("uf") == uf
+                and dados.get("colunas_projetadas") == COLUNAS
+                and (config.get("layout") == LAYOUT_OTIMIZADO
+                     or config.get("formato") == "ESC_PROVA_RG100000")
                 and dados.get("validacao_geral", {}).get("todos_validos", False)
                 and dados.get("validacao_geral", {}).get("quantidade_arquivos") == 8
+                and config.get("row_group_size") == ROW_GROUP_SIZE
+                and config.get("compression") == "snappy"
+                and config.get("use_dictionary") is True
+                and config.get("use_threads") is False
+                and config.get("downcast_na_gravacao") is False
+                and config.get("referencias") == list(REFERENCIAS)
             )
         except (OSError, json.JSONDecodeError):
             manifesto_valido = False
@@ -151,6 +167,84 @@ def validar_entrada(caminho: Path, colunas: list[str], base: str) -> None:
         )
 
 
+def ler_parquet_projetado(caminho: Path, colunas: list[str], base: str) -> pd.DataFrame:
+    """Lê somente as colunas necessárias e usa dictionary read em strings."""
+    schema = pq.read_schema(caminho)
+    dicionario = [
+        coluna for coluna in CANDIDATAS_DICIONARIO[base]
+        if coluna in schema.names
+        and (
+            pa.types.is_string(schema.field(coluna).type)
+            or pa.types.is_large_string(schema.field(coluna).type)
+        )
+    ]
+    arquivo = pq.ParquetFile(caminho, read_dictionary=dicionario)
+    tabela = arquivo.read(columns=colunas, use_threads=False)
+    return tabela.to_pandas()
+
+
+def validar_metadata_saida(
+    caminho: Path,
+    base: str,
+    metadata: Any,
+) -> dict[str, Any]:
+    """Valida Row Groups, compressão Snappy e dictionary encoding textual."""
+    tamanhos_grupos = [
+        int(metadata.row_group(i).num_rows)
+        for i in range(metadata.num_row_groups)
+    ]
+    quantidade_esperada = (int(metadata.num_rows) + ROW_GROUP_SIZE - 1) // ROW_GROUP_SIZE
+    if metadata.num_row_groups != quantidade_esperada:
+        raise AssertionError(
+            f"Quantidade de Row Groups inesperada em {caminho.name}: "
+            f"esperado={quantidade_esperada}, obtido={metadata.num_row_groups}."
+        )
+    if any(tamanho <= 0 or tamanho > ROW_GROUP_SIZE for tamanho in tamanhos_grupos):
+        raise AssertionError(
+            f"Row Group fora do limite de {ROW_GROUP_SIZE} linhas em {caminho.name}: "
+            f"{tamanhos_grupos}"
+        )
+
+    schema = pq.read_schema(caminho)
+    compressions = set()
+    for rg in range(metadata.num_row_groups):
+        row_group = metadata.row_group(rg)
+        for col in range(row_group.num_columns):
+            compressions.add(str(row_group.column(col).compression).upper())
+    if compressions != {"SNAPPY"}:
+        raise AssertionError(
+            f"Compressão diferente de Snappy em {caminho.name}: {sorted(compressions)}"
+        )
+
+    colunas_dictionary = [
+        coluna for coluna in CANDIDATAS_DICIONARIO[base]
+        if coluna in schema.names
+        and (
+            pa.types.is_string(schema.field(coluna).type)
+            or pa.types.is_large_string(schema.field(coluna).type)
+        )
+    ]
+    for coluna in colunas_dictionary:
+        indice = schema.names.index(coluna)
+        for rg in range(metadata.num_row_groups):
+            encodings = {
+                str(item).upper()
+                for item in metadata.row_group(rg).column(indice).encodings
+            }
+            if not ({"RLE_DICTIONARY", "PLAIN_DICTIONARY"} & encodings):
+                raise AssertionError(
+                    f"Dictionary encoding não encontrado em {caminho.name}, "
+                    f"coluna={coluna}, row_group={rg}: {sorted(encodings)}"
+                )
+
+    return {
+        "row_groups": int(metadata.num_row_groups),
+        "row_group_linhas_max": max(tamanhos_grupos, default=0),
+        "compression": "snappy",
+        "dictionary_columns_validated": colunas_dictionary,
+    }
+
+
 def transformar_base(
     base: str,
     origem: Path,
@@ -160,12 +254,7 @@ def transformar_base(
     validar_entrada(origem, colunas, base)
 
     LOG.info("Lendo base %s: %s", base, origem.name)
-    df = pd.read_parquet(
-        origem,
-        engine="pyarrow",
-        columns=colunas,
-        use_threads=False,
-    )
+    df = ler_parquet_projetado(origem, colunas, base)
 
     coluna_referencia = "TIPO_REFERENCIA_TERRITORIAL"
     if coluna_referencia not in df.columns:
@@ -214,6 +303,7 @@ def transformar_base(
 
         parquet_file = pq.ParquetFile(destino)
         metadata = parquet_file.metadata
+        metadata_validada = validar_metadata_saida(destino, base, metadata)
         if metadata.num_rows != len(parte):
             raise AssertionError(
                 f"Contagem de linhas divergente em {destino}: "
@@ -242,7 +332,7 @@ def transformar_base(
             "arquivo": str(Path(LAYOUT_OTIMIZADO) / destino.name),
             "linhas": metadata.num_rows,
             "colunas": len(colunas),
-            "row_groups": metadata.num_row_groups,
+            **metadata_validada,
             "tamanho_mb": round(tamanho_mb(destino), 3),
             "hash_soma_uint64": obtido["hash_soma_uint64"],
             "hash_xor_uint64": obtido["hash_xor_uint64"],

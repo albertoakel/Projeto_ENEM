@@ -1,3 +1,4 @@
+# update: 22/12/2026 - 15:47 (UTC-3)
 """Leitura otimizada de Parquet para o Dashboard ENEM.
 
 Implementação de produção baseada nos testes de otimização de memória
@@ -21,16 +22,20 @@ from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
-import geopandas as gpd
+os.environ.setdefault("ARROW_DEFAULT_MEMORY_POOL", "system")
+from threading import RLock
+
 import pandas as pd
-import psutil
 import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .config import CONSUMO_DIR, DATA_DIR
+from .geografia import (
+    carregar_atributos_municipais,
+    carregar_geojson_municipal as _carregar_geojson_preparado,
+)
 
 _LOG = logging.getLogger("enem.dados.otimizado")
-_PROCESSO = psutil.Process()
 
 # Configuração selecionada no Diagnóstico 08.
 USE_THREADS = False
@@ -65,7 +70,7 @@ CANDIDATAS_DICIONARIO = {
 COLUNAS = {
     "painel": [
         "ano", "CO_MUNICIPIO_TERRITORIO", "TIPO_REFERENCIA_TERRITORIAL",
-        "n_participantes", "n_masculino", "n_feminino",
+        "n_participantes", "n_presentes", "n_ausentes", "n_masculino", "n_feminino",
         "n_faixa_etaria_informada", "n_escola_federal",
         "n_escola_estadual", "n_escola_municipal", "n_escola_privada",
         "n_escola_nao_informada", "media_redacao", "n_validos_redacao",
@@ -97,29 +102,13 @@ NOMES_ARQUIVOS = {
 }
 
 
-def _memoria_processo():
-    memoria = _PROCESSO.memory_full_info()
-    return memoria.rss / 1024**2, memoria.uss / 1024**2
-
-
 @contextmanager
 def _tempo(nome):
-    rss_ini, uss_ini = _memoria_processo()
-    inicio = time.perf_counter()
-    _LOG.info(
-        "MEMÓRIA INÍCIO | %-36s | RSS=%.1f MB | USS=%.1f MB",
-        nome, rss_ini, uss_ini,
-    )
-    try:
+    """Envia as etapas internas do loader ao monitor compartilhado de memória."""
+    from dash_utils.perf import etapa as medir_etapa
+
+    with medir_etapa(f"P3 loader | {nome}"):
         yield
-    finally:
-        rss_fim, uss_fim = _memoria_processo()
-        _LOG.info(
-            "MEMÓRIA FIM | %-36s | RSS=%.1f MB | USS=%.1f MB "
-            "| variação USS=%+.1f MB | tempo=%.3f s",
-            nome, rss_fim, uss_fim, uss_fim - uss_ini,
-            time.perf_counter() - inicio,
-        )
 
 
 def normalizar_nome(nome):
@@ -222,16 +211,36 @@ def _parquets_otimizados_disponiveis(uf, referencia):
     validacao = dados_manifesto.get("validacao_geral", {})
     configuracao = dados_manifesto.get("configuracao", {})
 
+    # A projeção precisa corresponder às colunas que o runtime atual exige.
+    # Manifestos anteriores sem os novos campos de presença são tratados como
+    # obsoletos e provocam fallback seguro para os Parquets originais.
+    colunas_manifesto = dados_manifesto.get("colunas_projetadas")
+    if colunas_manifesto != COLUNAS:
+        _LOG.warning(
+            "VARIANTES OTIMIZADAS DESATUALIZADAS | UF=%s | projeção do manifesto "
+            "difere da projeção atual; usando originais até executar o preparador com --force",
+            uf,
+        )
+        return False
+
     # Compatibilidade com manifestos da versão anterior do preparador.
     # A versão anterior registrava o identificador do formato em "formato",
     # enquanto a versão atual registra o diretório em "layout".
-    layout_atual = configuracao.get("layout") == LAYOUT_OTIMIZADO
-    formato_anterior = (
-        configuracao.get("formato") == "ESC_PROVA_RG100000"
-        and configuracao.get("row_group_size") == 100000
+    configuracao_base_valida = (
+        configuracao.get("row_group_size") == 100000
         and configuracao.get("compression") == "snappy"
         and configuracao.get("use_dictionary") is True
+        and configuracao.get("use_threads") is False
+        and configuracao.get("downcast_na_gravacao") is False
         and configuracao.get("referencias") == ["ESC", "PROVA"]
+    )
+    layout_atual = (
+        configuracao.get("layout") == LAYOUT_OTIMIZADO
+        and configuracao_base_valida
+    )
+    formato_anterior = (
+        configuracao.get("formato") == "ESC_PROVA_RG100000"
+        and configuracao_base_valida
     )
 
     manifesto_ok = (
@@ -267,12 +276,22 @@ def _caminho_entrada(uf, referencia, base, usar_otimizado=False):
     return caminho, "original", referencia in ("ESC", "PROVA")
 
 
-def _preparar_tabela(df, mapa_nomes, referencia=None):
-    # Mantém a harmonização do loader original.
+def _preparar_tabela(
+    df,
+    mapa_nomes,
+    referencia=None,
+    *,
+    filtro_referencia_aplicado: bool = False,
+):
+    """Harmoniza a referência e os nomes sem repetir um filtro já aplicado.
+
+    Para Parquets originais, ``_ler_parquet`` já aplica o filtro territorial
+    no PyArrow. Para variantes otimizadas, a referência é filtrada aqui.
+    """
     df["TIPO_REFERENCIA_TERRITORIAL"] = (
         df["TIPO_REFERENCIA_TERRITORIAL"].replace("RESIDENCIA", "ESC")
     )
-    if referencia in ("ESC", "PROVA"):
+    if referencia in ("ESC", "PROVA") and not filtro_referencia_aplicado:
         df = df.loc[df["TIPO_REFERENCIA_TERRITORIAL"].eq(referencia)]
     _aplicar_mapa_nomes(df, mapa_nomes)
     return df.dropna(subset=["NO_MUNICIPIO_TERRITORIO"]).reset_index(drop=True)
@@ -290,32 +309,293 @@ def _aplicar_downcast(df):
     return df
 
 
-def _ler_parquet(caminho, base, referencia, aplicar_filtro):
-    valores_referencia = None
-    filtros = None
-    if aplicar_filtro and referencia == "ESC":
-        valores_referencia = ["ESC", "RESIDENCIA"]
-    elif aplicar_filtro and referencia == "PROVA":
-        valores_referencia = ["PROVA"]
+# def _ler_parquet(caminho, base, referencia, aplicar_filtro):
+#     valores_referencia = None
+#     filtros = None
+#     if aplicar_filtro and referencia == "ESC":
+#         valores_referencia = ["ESC", "RESIDENCIA"]
+#     elif aplicar_filtro and referencia == "PROVA":
+#         valores_referencia = ["PROVA"]
+#
+#     if valores_referencia is not None:
+#         filtros = [("TIPO_REFERENCIA_TERRITORIAL", "in", valores_referencia)]
+#
+#     kwargs = {
+#         "engine": "pyarrow",
+#         "columns": COLUNAS[base],
+#         "use_threads": USE_THREADS,
+#         "filters": filtros,
+#     }
+#     if READ_DICTIONARY:
+#         selecionadas = _colunas_dictionary(str(caminho), base)
+#         if selecionadas:
+#             kwargs["read_dictionary"] = list(selecionadas)
+#
+#     return pd.read_parquet(caminho, **kwargs)
 
-    if valores_referencia is not None:
-        filtros = [("TIPO_REFERENCIA_TERRITORIAL", "in", valores_referencia)]
+def _ler_parquet(
+    caminho,
+    base,
+    referencia,
+    aplicar_filtro,
+    codigos_municipais=None,
+    colunas=None,
+    filtros_extra=None,
+):
+    filtros = []
+
+    if aplicar_filtro and referencia == "ESC":
+        filtros.append(
+            ("TIPO_REFERENCIA_TERRITORIAL", "in", ["ESC", "RESIDENCIA"])
+        )
+    elif aplicar_filtro and referencia == "PROVA":
+        filtros.append(
+            ("TIPO_REFERENCIA_TERRITORIAL", "in", ["PROVA"])
+        )
+
+    if codigos_municipais is not None:
+        codigos = list(codigos_municipais)
+
+        if not codigos:
+            raise ValueError(
+                "A lista de códigos municipais está vazia."
+            )
+
+        filtros.append(
+            ("CO_MUNICIPIO_TERRITORIO", "in", codigos)
+        )
+
+    for filtro in filtros_extra or ():
+        if len(filtro) != 3:
+            raise ValueError(f"Filtro adicional inválido para {base!r}: {filtro!r}")
+        coluna, operador, valor = filtro
+        if coluna not in COLUNAS[base]:
+            raise ValueError(
+                f"Coluna de filtro {coluna!r} não pertence à base {base!r}."
+            )
+        filtros.append((coluna, operador, valor))
+
+    colunas_leitura = list(COLUNAS[base] if colunas is None else dict.fromkeys(colunas))
+    colunas_invalidas = sorted(set(colunas_leitura) - set(COLUNAS[base]))
+    if not colunas_leitura or colunas_invalidas:
+        raise ValueError(
+            f"Projeção inválida para a base {base!r}: "
+            f"{colunas_invalidas or 'nenhuma coluna selecionada'}"
+        )
 
     kwargs = {
         "engine": "pyarrow",
-        "columns": COLUNAS[base],
+        "columns": colunas_leitura,
         "use_threads": USE_THREADS,
-        "filters": filtros,
+        "filters": filtros or None,
     }
+
     if READ_DICTIONARY:
-        selecionadas = _colunas_dictionary(str(caminho), base)
+        selecionadas = tuple(
+            coluna
+            for coluna in _colunas_dictionary(str(caminho), base)
+            if coluna in colunas_leitura
+        )
         if selecionadas:
             kwargs["read_dictionary"] = list(selecionadas)
 
     return pd.read_parquet(caminho, **kwargs)
 
 
-def read_allfiles2(UF, P=None):
+_CACHE_GEO_LOCK = RLock()
+_UF_CACHE_NOMES_ATUAL: str | None = None
+_UF_CACHE_GEOJSON_ATUAL: str | None = None
+
+
+@lru_cache(maxsize=1)
+def _carregar_mapa_nomes_uf(uf: str) -> dict[str, str]:
+    """Carrega o mapa código/nome dos atributos pré-processados da UF."""
+    with _tempo(f"atributos municipais {uf} (JSON preparado)"):
+        registros = carregar_atributos_municipais(uf)
+        atributos = pd.DataFrame.from_records(
+            registros, columns=["CD_MUN", "NM_MUN"]
+        )
+    return _criar_mapa_nomes(atributos)
+
+
+def _obter_mapa_nomes_uf(uf: str) -> dict[str, str]:
+    """Substitui o mapa de atributos anterior antes de carregar outra UF."""
+    global _UF_CACHE_NOMES_ATUAL
+    with _CACHE_GEO_LOCK:
+        if _UF_CACHE_NOMES_ATUAL != uf:
+            _carregar_mapa_nomes_uf.cache_clear()
+            _UF_CACHE_NOMES_ATUAL = uf
+        return _carregar_mapa_nomes_uf(uf)
+
+
+@lru_cache(maxsize=1)
+def _carregar_geojson_municipal_cache(uf: str) -> dict:
+    """Carrega GeoJSON P3 previamente reprojetado e simplificado."""
+    with _tempo(f"GeoJSON municipal {uf} (JSON preparado)"):
+        geojson = _carregar_geojson_preparado(uf, perfil="p3")
+    _LOG.info(
+        "GEOJSON MUNICIPAL | UF=%s | feições=%s | origem=artefato pré-processado | bbox=%s",
+        uf, len(geojson.get("features", [])), geojson.get("bbox"),
+    )
+    return geojson
+
+
+def carregar_geojson_municipal(UF: str) -> dict:
+    """Retorna GeoJSON com invalidação da UF anterior antes da nova leitura."""
+    global _UF_CACHE_GEOJSON_ATUAL
+    uf = str(UF).strip().upper()
+    if len(uf) != 2 or not uf.isalpha():
+        raise ValueError(f"UF inválida: {UF!r}")
+    with _CACHE_GEO_LOCK:
+        if _UF_CACHE_GEOJSON_ATUAL != uf:
+            _carregar_geojson_municipal_cache.cache_clear()
+            _UF_CACHE_GEOJSON_ATUAL = uf
+        return _carregar_geojson_municipal_cache(uf)
+
+
+def read_selected_tables(
+    UF,
+    P=None,
+    *,
+    bases=("painel", "faixa", "grupo", "dsp"),
+    mapear_municipios: bool = True,
+    filtrar_uf: bool | None = None,
+    colunas_por_base: dict[str, list[str] | tuple[str, ...]] | None = None,
+    filtros_por_base: dict[str, list[tuple] | tuple[tuple, ...]] | None = None,
+):
+    """Lê somente as bases solicitadas, sem carregar tabelas ou geometrias extras.
+
+    ``mapear_municipios=False`` evita acrescentar nomes municipais aos registros.
+    ``filtrar_uf`` controla separadamente o recorte pelos códigos da UF; quando
+    omitido, preserva o comportamento anterior (igual a ``mapear_municipios``).
+    ``colunas_por_base`` permite projetar colunas diferentes por operação sem
+    alterar a projeção padrão das demais páginas.
+    """
+    uf = str(UF).strip().upper()
+    if len(uf) != 2 or not uf.isalpha():
+        raise ValueError(f"UF inválida: {UF!r}")
+    referencia = P.strip().upper() if isinstance(P, str) else None
+    if referencia not in ("ESC", "PROVA"):
+        referencia = None
+
+    bases_solicitadas = tuple(dict.fromkeys(str(base).strip().lower() for base in bases))
+    invalidas = sorted(set(bases_solicitadas) - set(NOMES_ARQUIVOS))
+    if not bases_solicitadas or invalidas:
+        raise ValueError(f"Bases solicitadas inválidas: {invalidas or bases_solicitadas}")
+
+    if colunas_por_base is not None:
+        bases_projecao_invalidas = sorted(set(colunas_por_base) - set(bases_solicitadas))
+        if bases_projecao_invalidas:
+            raise ValueError(
+                "Foram informadas projeções para bases não solicitadas: "
+                f"{bases_projecao_invalidas}"
+            )
+
+    if filtros_por_base is not None:
+        bases_filtros_invalidas = sorted(set(filtros_por_base) - set(bases_solicitadas))
+        if bases_filtros_invalidas:
+            raise ValueError(
+                "Foram informados filtros para bases não solicitadas: "
+                f"{bases_filtros_invalidas}"
+            )
+
+    if filtrar_uf is None:
+        filtrar_uf = mapear_municipios
+
+    mapa_nomes = _obter_mapa_nomes_uf(uf) if (mapear_municipios or filtrar_uf) else None
+    usar_otimizado = _parquets_otimizados_disponiveis(uf, referencia)
+    resultado = {}
+    with _tempo(
+        "leitura seletiva " + "+".join(bases_solicitadas),
+    ):
+        for base in bases_solicitadas:
+            caminho, layout, aplicar_filtro = _caminho_entrada(
+                uf, referencia, base, usar_otimizado=usar_otimizado
+            )
+            with _tempo(f"parquet seletivo {base} ({layout})"):
+
+                codigos_municipais = tuple(mapa_nomes.keys()) if filtrar_uf else None
+                colunas = (
+                    colunas_por_base.get(base)
+                    if colunas_por_base is not None and base in colunas_por_base
+                    else None
+                )
+                filtros_extra = (
+                    filtros_por_base.get(base, ())
+                    if filtros_por_base is not None
+                    else ()
+                )
+                if mapear_municipios and colunas is not None:
+                    obrigatorias_mapeamento = {
+                        "CO_MUNICIPIO_TERRITORIO",
+                        "TIPO_REFERENCIA_TERRITORIAL",
+                    }
+                    faltantes = obrigatorias_mapeamento - set(colunas)
+                    if faltantes:
+                        raise ValueError(
+                            f"A projeção de {base!r} precisa incluir as colunas "
+                            f"{sorted(faltantes)} para harmonizar municípios."
+                        )
+                df = _ler_parquet(
+                    caminho,
+                    base,
+                    referencia,
+                    aplicar_filtro,
+                    codigos_municipais=codigos_municipais,
+                    colunas=colunas,
+                    filtros_extra=filtros_extra,
+                )
+
+                #df = _ler_parquet(caminho, base, referencia, aplicar_filtro)
+            if mapear_municipios:
+                with _tempo(f"harmonizar municípios {base}"):
+                    df = _preparar_tabela(
+                        df,
+                        mapa_nomes,
+                        referencia,
+                        filtro_referencia_aplicado=aplicar_filtro,
+                    )
+            else:
+                coluna_ref = "TIPO_REFERENCIA_TERRITORIAL"
+                if coluna_ref in df.columns:
+                    df[coluna_ref] = df[coluna_ref].replace("RESIDENCIA", "ESC")
+                    # O filtro já foi aplicado pelo PyArrow no Parquet original.
+                    # Nas variantes por referência, a leitura não filtra e esta
+                    # etapa continua responsável pelo recorte.
+                    if referencia in ("ESC", "PROVA") and not aplicar_filtro:
+                        df = df.loc[df[coluna_ref].eq(referencia)]
+                df = df.reset_index(drop=True)
+            if APPLY_DOWNCAST:
+                with _tempo(f"downcast runtime {base}"):
+                    df = _aplicar_downcast(df)
+            resultado[base] = {"caminho": caminho, "data": df}
+            _LOG.info(
+                "LEITURA SELETIVA | UF=%s | ref=%s | base=%s | layout=%s | linhas=%s | colunas=%s",
+                uf, referencia or "ESC+PROVA", base, layout, len(df), len(df.columns),
+            )
+
+    resultado["ref"] = referencia or "ESC & PROVA"
+    return resultado
+
+
+def limpar_cache_geografico() -> None:
+    """Libera os caches limitados de atributos e GeoJSON municipais."""
+    global _UF_CACHE_NOMES_ATUAL, _UF_CACHE_GEOJSON_ATUAL
+    with _CACHE_GEO_LOCK:
+        _carregar_mapa_nomes_uf.cache_clear()
+        _carregar_geojson_municipal_cache.cache_clear()
+        _UF_CACHE_NOMES_ATUAL = None
+        _UF_CACHE_GEOJSON_ATUAL = None
+    from .geografia import limpar_cache_geografia
+    limpar_cache_geografia()
+
+def read_allfiles2(UF, P=None, *, incluir_geometria: bool = False):
+    """Lê as bases e usa atributos geográficos preparados por padrão.
+
+    ``incluir_geometria=True`` preserva o caminho legado que devolve um
+    GeoDataFrame completo. O dashboard usa o padrão sem geometria, pois a
+    Página 2 consome somente ``grupo`` e ``dsp``.
+    """
     uf = str(UF).strip().upper()
     referencia = P.strip().upper() if isinstance(P, str) else None
     if referencia not in ("ESC", "PROVA"):
@@ -325,7 +605,7 @@ def read_allfiles2(UF, P=None):
         Path(DATA_DIR) / "shapefiles" / f"{uf}_Municipios_2025" /
         f"{uf}_Municipios_2025.shp"
     )
-    if not arquivo_shape.is_file():
+    if incluir_geometria and not arquivo_shape.is_file():
         raise FileNotFoundError(f"Shapefile ausente para UF={uf}: {arquivo_shape}")
 
     usar_otimizado = _parquets_otimizados_disponiveis(uf, referencia)
@@ -357,16 +637,35 @@ def read_allfiles2(UF, P=None):
                 caminhos[base], base, referencia, filtros[base]
             )
 
-    with _tempo(f"shapefile {uf}"):
-        shape = gpd.read_file(arquivo_shape)
+    if incluir_geometria:
+        # Caminho legado opcional para consumidores que realmente precisem
+        # de um GeoDataFrame. Não é utilizado pelo dashboard atual.
+        import geopandas as gpd
 
-    with _tempo("criar mapa de nomes municipais"):
-        mapa_nomes = _criar_mapa_nomes(shape)
+        with _tempo(f"shapefile {uf} (caminho legado com geometria)"):
+            shape = gpd.read_file(arquivo_shape)
+        with _tempo("criar mapa de nomes municipais"):
+            mapa_nomes = _criar_mapa_nomes(shape)
+        caminho_shape_saida = arquivo_shape
+    else:
+        # Página 2 utiliza somente os atributos para harmonizar grupos/DSP;
+        # não precisa abrir shapefile nem inicializar GeoPandas/Pyogrio.
+        with _tempo(f"atributos municipais {uf} (JSON preparado)"):
+            registros = carregar_atributos_municipais(uf)
+            shape = pd.DataFrame.from_records(
+                registros, columns=["CD_MUN", "NM_MUN"]
+            )
+        with _tempo("criar mapa de nomes municipais preparado"):
+            mapa_nomes = _criar_mapa_nomes(shape)
+        caminho_shape_saida = Path(DATA_DIR) / "geografia" / f"uf={uf}" / "municipios_atributos.json"
 
     for base in ("painel", "faixa", "grupo", "dsp"):
         with _tempo(f"preparar tabela {base}"):
             tabelas[base] = _preparar_tabela(
-                tabelas[base], mapa_nomes, referencia
+                tabelas[base],
+                mapa_nomes,
+                referencia,
+                filtro_referencia_aplicado=filtros[base],
             )
             if APPLY_DOWNCAST:
                 tabelas[base] = _aplicar_downcast(tabelas[base])
@@ -384,7 +683,7 @@ def read_allfiles2(UF, P=None):
         "faixa": {"caminho": caminhos["faixa"], "data": tabelas["faixa"]},
         "grupo": {"caminho": caminhos["grupo"], "data": tabelas["grupo"]},
         "dsp": {"caminho": caminhos["dsp"], "data": tabelas["dsp"]},
-        "shape": {"caminho": arquivo_shape, "data": shape},
+        "shape": {"caminho": caminho_shape_saida, "data": shape},
         "ref": ref_saida,
     }
 

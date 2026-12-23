@@ -1,0 +1,698 @@
+/* update: 21/12/2026 - 11:33 (UTC-3) */
+/* =====================================================================
+   DASHBOARD ENEM — PÁGINA 1
+
+   Responsabilidade:
+   Reunir somente os ajustes visuais exclusivos da Página 1.
+
+   Módulos:
+   - M1: Participação e acesso ao ENEM;
+   - M2: Distribuição territorial da participação;
+   - M3: Concentração territorial da participação;
+   - M4: Participação por dependência administrativa;
+
+   Dependência:
+   Os componentes genéricos (container, controles, KPIs, cartões, títulos e
+   notas metodológicas) estão definidos em base.css.
+   Convenção: todas as classes específicas desta página começam com p1-.
+   ===================================================================== */
+
+
+/* =====================================================================
+   MÓDULO 1 — PARTICIPAÇÃO E ACESSO AO ENEM
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1.1. Cartão principal do Módulo 1
+
+   Responsabilidade: organizar verticalmente o conteúdo integrado de
+   participação e presença, mantendo largura mínima adequada aos gráficos.
+   Atua sobre: cartão que envolve o cabeçalho, os KPIs e as abas de evolução.
+   Classes: .p1-module1 e .p1-module.
+   --------------------------------------------------------------------- */
+.dash-page .p1-module {
+    min-width: 0;
+    width: 100%;
+    padding: 18px;
+}
+
+.dash-page .p1-module .dash-section-heading {
+    margin-bottom: 12px;
+}
+
+.dash-page .p1-module .dash-section-heading h2 {
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+.dash-page .p1-module .dash-section-heading p {
+    margin-top: 0;
+    color: #697586;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.dash-page .p1-module1 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px 16px;
+    min-width: 0;
+}
+
+/* Cabeçalho principal transparente e separado do cartão analítico, como na P3. */
+.p1-module1-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+}
+
+.p1-m1-page-header {
+    margin: 0 0 12px;
+    padding: 0px 0px 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho da seção 01: hierarquia visual equivalente aos módulos da P3. */
+/* update: 19/12/2026 - 11:59 (UTC-3) */
+/* Reduz o espaço entre o cabeçalho editorial do Módulo 1 e os KPIs. */
+.p1-m1-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+}
+
+/* update: 21/12/2026 - 11:47 (UTC-3) */
+/* Mesmo padrão editorial de numeração, título e subtítulo nos módulos 02 e 03. */
+.p1-module-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin: 0 0 14px;
+}
+
+.p1-module-section-number {
+    display: flex;
+    flex: 0 0 31px;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    color: #345995;
+    background: #edf3f8;
+    border: 1px solid #d7e3f0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    box-sizing: border-box;
+}
+
+.p1-module-section-heading-text {
+    min-width: 0;
+}
+
+.p1-module-section-heading h2 {
+    margin: 0 0 4px;
+    color: #1f2937;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.p1-module-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.p1-m1-section-number {
+    display: flex;
+    flex: 0 0 31px;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    color: #345995;
+    background: #edf3f8;
+    border: 1px solid #d7e3f0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    box-sizing: border-box;
+}
+
+.p1-m1-section-heading-text {
+    min-width: 0;
+}
+
+.p1-m1-section-heading h2 {
+    margin: 0 0 4px;
+    color: #1f2937;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.p1-m1-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------------
+   1.2. Cabeçalho do Módulo 1 e total de participações
+
+   Responsabilidade: posicionar o título e o subtítulo à esquerda e o total
+   de participações em destaque à direita.
+   Atua sobre: cabeçalho superior do Módulo 1.
+   Classes: .p1-m1-header-row, .p1-m1-header-title e .p1-m1-total-*.
+   --------------------------------------------------------------------- */
+.p1-m1-header-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 34%);
+    align-items: center;
+    column-gap: 28px;
+    margin-bottom: 2px;
+}
+
+.p1-m1-header-title {
+    min-width: 0;
+}
+
+.p1-m1-header-title .dash-eyebrow {
+    margin: 0 0 5px;
+}
+
+.p1-m1-header-title h1 {
+    margin: 0 0 5px;
+    font-size: clamp(23px, 2.2vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+.p1-m1-header-title .dash-page-subtitle {
+    margin: 0;
+    color: #697586;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.p1-m1-total-highlight {
+    min-width: 0;
+    padding: 3px 0 3px 20px;
+    border-left: 1px solid #E5E7EB;
+    text-align: left;
+}
+
+.p1-m1-total-label,
+.p1-m1-total-description {
+    margin: 0;
+    color: #697586;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.p1-m1-total-value {
+    margin: 3px 0 2px;
+    color: #263445;
+    font-size: clamp(25px, 2.3vw, 31px);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------
+   1.3. Indicadores dinâmicos (KPIs)
+
+   Responsabilidade: distribuir os KPIs do Módulo 1 em três colunas e
+   controlar altura, espaçamento e hierarquia tipográfica dos cartões.
+   Atua sobre: bloco de KPIs atualizado pelo callback p1a-kpis-dinamicos.
+   Classes: .p1-m1-kpis e componentes dash-kpi-* definidos em base.css.
+   --------------------------------------------------------------------- */
+.dash-page .p1-module1 .p1-m1-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 2px;
+}
+
+.dash-page .p1-module1 .p1-m1-kpis .dash-kpi-card {
+    min-width: 0;
+    min-height: 86px;
+    padding: 11px 14px;
+}
+
+.dash-page .p1-module1 .p1-m1-kpis .dash-kpi-title,
+.dash-page .p1-module1 .p1-m1-kpis .dash-kpi-description {
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.dash-page .p1-module1 .p1-m1-kpis .dash-kpi-value {
+    font-size: 22px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------
+   1.4. Abas e painéis dos gráficos de evolução
+
+   Responsabilidade: estilizar as abas de navegação entre trajetória anual
+   de participação e presença na aplicação, além do painel de cada gráfico.
+   Atua sobre: dcc.Tabs p1a-visao-historica e seus dcc.Tab.
+   Classes: .p1-m1-tabs-container, .p1-m1-tabs e .p1-m1-tab-panel.
+   --------------------------------------------------------------------- */
+.dash-page .p1-module1 .p1-m1-tabs-container {
+    margin-top: 0;
+    min-width: 0;
+}
+
+.dash-page .p1-module1 .p1-m1-tabs {
+    border-bottom: 1px solid #DCE2E8;
+}
+
+.dash-page .p1-module1 .p1-m1-tabs .tab {
+    padding: 10px 16px;
+    color: #5F6B78;
+    background: transparent;
+    border: 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dash-page .p1-module1 .p1-m1-tabs .tab--selected {
+    color: #2878A0;
+    background: #F5F8FA;
+    border-top: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 2px solid #2878A0 !important;
+}
+
+.dash-page .p1-module1 .p1-m1-tab-panel {
+    min-width: 0;
+    padding: 12px 0 0;
+}
+
+.dash-page .p1-module1 .p1-m1-chart-header {
+    margin: 0 2px 4px;
+}
+
+.dash-page .p1-module1 .p1-m1-chart-header h2 {
+    margin: 0 0 3px;
+    font-size: 17px;
+}
+
+.dash-page .p1-module1 .p1-m1-chart-header p {
+    margin: 0;
+    color: #697586;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.dash-page .p1-module1 .dash-method-note {
+    margin-top: 6px;
+}
+
+
+/* =====================================================================
+   MÓDULO 2 — DISTRIBUIÇÃO TERRITORIAL DA PARTICIPAÇÃO
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   2.1. Grade do mapa e do ranking municipal
+
+   Responsabilidade: manter mapa e ranking lado a lado em telas largas,
+   respeitando a proporção 1,55 : 1; empilhar os cartões em telas menores.
+   Atua sobre: mapa p1t-mapa e ranking p1t-ranking.
+   Classe: .p1-territory-grid.
+   --------------------------------------------------------------------- */
+.p1-territory-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* ---------------------------------------------------------------------
+   3.1. Cabeçalho, controles e nota do gráfico de concentração
+
+   Responsabilidade: alinhar título e seletor do indicador de concentração;
+   formatar a observação sobre HHI, Gini, Top 5 e Top 10.
+   Atua sobre: gráfico p1t-concentracao e seletor p1t-concentracao-metrica.
+   Classes: .p1-concentration-header, .p1-concentration-controls e
+   .p1-concentration-note.
+   --------------------------------------------------------------------- */
+.p1-concentration-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.p1-concentration-controls {
+    min-width: 250px;
+    padding-top: 2px;
+}
+
+.p1-concentration-note {
+    margin: 0 4px 4px;
+    color: #697586;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================================
+   MÓDULO 3 — CONCENTRAÇÃO TERRITORIAL DA PARTICIPAÇÃO
+   ===================================================================== */
+
+/* Cartão independente do indicador histórico de concentração. */
+.dash-page .p1-module3 {
+    margin-top: 0;
+    min-width: 0;
+}
+
+.p1-module3 .p1-concentration-controls {
+    margin: 0 0 8px;
+    padding-top: 0;
+}
+
+/* update: 21/12/2026 - 11:47 (UTC-3) */
+/* Mantém o rótulo acima e força as quatro opções em uma linha horizontal. */
+.p1-module3 .p1-concentration-controls .p1-concentration-label {
+    display: block;
+    margin: 0 0 5px;
+    color: #697586;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.p1-module3 .p1-concentration-controls .p1-concentration-radio {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 6px;
+}
+
+.p1-module3 .p1-concentration-radio label {
+    display: inline-flex !important;
+    align-items: center;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.p1-module3 .p1-concentration-note {
+    margin: 6px 2px 2px;
+}
+
+
+/* =====================================================================
+   MÓDULO 4 — PARTICIPAÇÃO POR DEPENDÊNCIA ADMINISTRATIVA
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   4.1. Identificação e espaçamento do módulo
+
+   Responsabilidade: apresentar o cabeçalho e garantir que o cartão
+   de dependência administrativa ocupe a largura disponível.
+   Atua sobre: módulo 4 e gráfico p1d-grafico.
+   Classes: .p1-module-label, .p1-module4.
+   --------------------------------------------------------------------- */
+.p1-module-label {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin: 0 0 8px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #EAF2F8;
+    color: #2878A0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.dash-page .p1-module4 {
+    margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------
+   4.2. Controles de agrupamento e indicador
+
+   Responsabilidade: organizar os RadioItems de agrupamento e métrica em
+   duas áreas flexíveis, quebrando linha quando faltar espaço.
+   Atua sobre: p1d-agrupamento e p1d-metrica.
+   Classes: .p1-m4-controls e .p1-m4-control.
+   --------------------------------------------------------------------- */
+.p1-m4-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 8px 0 4px;
+}
+
+.p1-m4-control {
+    min-width: 0;
+    flex: 1 1 210px;
+}
+
+.p1-m4-control label {
+    display: block;
+    margin-bottom: 5px;
+    color: #697586;
+    font-size: 11px;
+}
+
+.p1-m4-control .dash-radio-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 12px;
+}
+
+/* ---------------------------------------------------------------------
+   4.3. Resumo da edição e nota metodológica
+
+   Responsabilidade: distinguir o resumo textual da última edição da nota
+   metodológica permanente que acompanha o gráfico.
+   Atua sobre: textos abaixo do gráfico p1d-grafico do Módulo 4.
+   Classes: .p1-m4-note e .p1-method-note.
+   --------------------------------------------------------------------- */
+.p1-module .p1-m4-note {
+    margin: 2px 2px 8px;
+    color: #596575;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.p1-module .p1-method-note {
+    margin-top: 8px;
+}
+
+.dash-page .p1-module4 .js-plotly-plot {
+    width: 100%;
+}
+
+
+/* =====================================================================
+   CONTROLES GLOBAIS DA PÁGINA 1
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   5.1. Grade dos filtros globais
+
+   Responsabilidade: exibir os filtros de UF, referência territorial e ano
+   em três colunas, reduzindo para duas e depois uma coluna em telas menores.
+   Atua sobre: barra de filtros no topo de prototipo_pagina01_completa.py.
+   Classes: .p1-global-controls e .dash-control.
+   --------------------------------------------------------------------- */
+.p1-global-controls {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+    max-width: none !important;
+    min-height: 96px;
+    box-sizing: border-box;
+    /* Mesmo espaçamento vertical da barra de seletores da P3. */
+    padding: 10px 22px !important;
+}
+
+.p1-global-controls .dash-control {
+    min-width: 0;
+    width: 100%;
+}
+
+.p1-global-controls .dash-control label {
+    display: block;
+    margin: 0 0 6px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =====================================================================
+   AJUSTES RESPONSIVOS — PÁGINA 1
+   ===================================================================== */
+
+/* Módulo 2: em telas médias, mapa e ranking passam a ocupar linhas distintas. */
+@media (max-width: 1050px) {
+    .p1-territory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .p1-territory-grid .dash-content-card {
+        min-width: 0;
+    }
+}
+
+/* Página 1: cabeçalho e filtros se reorganizam em telas intermediárias. */
+@media (max-width: 850px) {
+    .p1-m1-header-row {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 38%);
+        column-gap: 16px;
+    }
+
+    .p1-global-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Módulo 1: KPIs, total e cabeçalho passam para uma coluna em celulares. */
+@media (max-width: 620px) {
+    .p1-m1-page-header {
+        padding: 14px 11px 8px;
+        margin-bottom: 8px;
+    }
+
+    .p1-m1-section-heading {
+        gap: 9px;
+        margin-bottom: 10px;
+    }
+
+    .p1-m1-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .p1-module-section-heading {
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+    .p1-module-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .dash-page .p1-module1 {
+        padding: 14px 11px;
+    }
+
+    .p1-m1-header-row {
+        grid-template-columns: 1fr;
+        row-gap: 12px;
+    }
+
+    .p1-m1-total-highlight {
+        padding: 9px 0 0;
+        border-left: 0;
+        border-top: 1px solid #E5E7EB;
+    }
+
+    .dash-page .p1-module1 .p1-m1-kpis {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .p1-global-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Módulos 2, 3 e 4: cartões e gráficos não forçam largura horizontal. */
+@media (max-width: 600px) {
+    .p1-territory-grid .dash-content-card {
+        padding: 14px 10px;
+    }
+
+    .p1-territory-grid .js-plotly-plot {
+        min-width: 0;
+    }
+
+    .dash-page .p1-module {
+        padding: 14px 10px;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   AJUSTE ESTRUTURAL — LARGURA DO CONTEÚDO P1
+   Mantém filtros e conteúdo dentro do mesmo limite horizontal de 1600px.
+   --------------------------------------------------------------------- */
+.dash-app-container:has(.p1-global-controls) {
+    width: 100%;
+    max-width: 1600px;
+    box-sizing: border-box;
+}
+
+.dash-app-container:has(.p1-global-controls) #p1t-conteudo {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.dash-app-container .p1-global-controls {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------
+   AJUSTE FINAL — ALINHAMENTO LATERAL DOS MÓDULOS P1
+
+   A largura declarada em .p1-module já inclui o padding. O box-sizing
+   evita que o padding aumente a largura externa além do container.
+   Os módulos 2, 3 e 4 possuem cartão externo próprio e preservam
+   o mesmo espaçamento interno dos demais módulos.
+   --------------------------------------------------------------------- */
+.dash-page .p1-module {
+    box-sizing: border-box;
+}
+
+.dash-page .p1-module2,
+.dash-page .p1-module3,
+.dash-page .p1-module4 {
+    margin-top: 16px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.p1-module2 .p1-m2-interpretation {
+    margin: 12px 0 0;
+}
+
+
+/* Ajuste responsivo dos cartões analíticos reorganizados da Página 1. */
+@media (max-width: 600px) {
+    .dash-page .p1-module2,
+    .dash-page .p1-module3,
+    .dash-page .p1-module4 {
+        margin-top: 12px;
+        padding: 14px 10px;
+    }
+}

@@ -1,0 +1,142 @@
+app_render/
+├── app1710.py
+├── app.bkp.py
+├── app.py
+├── ARQUITETURA_ANALITICA_FASE2.md
+├── assets
+│   ├── assets_p2_p3.zip
+│   ├── assets.zip
+│   ├── base.css
+│   ├── pagina1.css
+│   ├── pagina2.css
+│   └── pagina3.css
+├── assets_mapa_teste
+│   ├── base.css
+│   ├── benchmark_mapas.js
+│   ├── pagina1.css
+│   ├── pagina2.css
+│   └── pagina3.css
+├── dash_utils
+│   ├── config_dash.py
+│   ├── config.py
+│   ├── cores.py
+│   ├── dash_utils13122026.zip
+│   ├── data_loader.py
+│   ├── features_names.py
+│   ├── geojson_utils.py
+│   ├── __init__.py
+│   ├── pagina3_modulo2.py
+│   ├── participacao_acesso.py
+│   ├── participacao.py
+│   ├── perf.py
+│   ├── __pycache__
+│   │   ├── config.cpython-311.pyc
+│   │   ├── config_dash.cpython-311.pyc
+│   │   ├── cores.cpython-311.pyc
+│   │   ├── data_loader.cpython-311.pyc
+│   │   ├── features_names.cpython-311.pyc
+│   │   ├── geojson_utils.cpython-311.pyc
+│   │   ├── __init__.cpython-311.pyc
+│   │   ├── participacao_acesso.cpython-311.pyc
+│   │   ├── participacao.cpython-311.pyc
+│   │   ├── perf.cpython-311.pyc
+│   │   ├── territorio.cpython-311.pyc
+│   │   └── ufs.cpython-311.pyc
+│   ├── territorio.py
+│   └── ufs.py
+├── data
+│   ├── consumo
+│   │   └── uf=PA
+│   └── shapefiles
+│       └── PA_Municipios_2025
+├── docs
+├── DOCUMENTACAO_PAGINA01.md
+├── DOCUMENTACAO_PAGINA02.md
+├── estrutura_arquivos
+├── logs
+│   ├── performance.csv
+│   ├── performance_mapa_teste.csv
+│   ├── performance_pagina01.csv
+│   ├── performance_pagina02.csv
+│   └── performance_pagina03.csv
+├── notebooks
+│   └── estudo_visual_paleta_cores_dashboard.ipynb
+├── pages
+│   ├── __init__.py
+│   ├── pagina02_perfil.py
+│   ├── pagina1_13122026.zip
+│   ├── pagina1_callbacks.py
+│   ├── pagina1_componentes.py
+│   ├── pagina1_layout.py
+│   ├── pagina1_modulo1.py
+│   ├── pagina1_modulo2.py
+│   ├── pagina1_modulo3.py
+│   ├── pagina2_13122026.zip
+│   ├── pagina2_callbacks.py
+│   ├── pagina2_componentes.py
+│   ├── pagina2_dados.py
+│   ├── pagina2_layout.py
+│   ├── pagina2_modulo1.py
+│   ├── pagina2_modulo2.py
+│   ├── pagina2_modulo3.py
+│   ├── pagina2_modulo4.py
+│   ├── pagina3_13122026.zip
+│   ├── pagina3_callbacks.py
+│   ├── pagina3_componentes.py
+│   ├── pagina3_dados.py
+│   ├── pagina3_layout.py
+│   ├── pagina3_modulo1.py
+│   ├── pagina3_modulo2.py
+│   ├── pagina3_modulo3.py
+│   ├── pagina3_modulo4.py
+│   ├── pagina3.py
+│   └── __pycache__
+│       ├── __init__.cpython-311.pyc
+│       ├── pagina01_complementos.cpython-311.pyc
+│       ├── pagina01_dependencia.cpython-311.pyc
+│       ├── pagina01_integrada.cpython-311.pyc
+│       ├── pagina01_participacao.cpython-311.pyc
+│       ├── pagina01_participacao_presenca.cpython-311.pyc
+│       ├── pagina01_presenca.cpython-311.pyc
+│       ├── pagina01_territorio.cpython-311.pyc
+│       ├── pagina02_perfil.cpython-311.pyc
+│       ├── pagina1_callbacks.cpython-311.pyc
+│       ├── pagina1_componentes.cpython-311.pyc
+│       ├── pagina1_layout.cpython-311.pyc
+│       ├── pagina1_modulo1.cpython-311.pyc
+│       ├── pagina1_modulo2.cpython-311.pyc
+│       ├── pagina1_modulo3.cpython-311.pyc
+│       ├── pagina2_callbacks.cpython-311.pyc
+│       ├── pagina2_componentes.cpython-311.pyc
+│       ├── pagina2_dados.cpython-311.pyc
+│       ├── pagina2_layout.cpython-311.pyc
+│       ├── pagina2_modulo1.cpython-311.pyc
+│       ├── pagina2_modulo2.cpython-311.pyc
+│       ├── pagina2_modulo3.cpython-311.pyc
+│       ├── pagina2_modulo4.cpython-311.pyc
+│       ├── pagina3_callbacks.cpython-311.pyc
+│       ├── pagina3_componentes.cpython-311.pyc
+│       ├── pagina3_dados.cpython-311.pyc
+│       ├── pagina3_layout.cpython-311.pyc
+│       ├── pagina3_modulo1.cpython-311.pyc
+│       ├── pagina3_modulo2.cpython-311.pyc
+│       ├── pagina3_modulo3.cpython-311.pyc
+│       └── pagina3_modulo4.cpython-311.pyc
+├── pagina2.css
+├── pagina_mapa_teste.py
+├── PLANO_ORGANIZACAO.md
+├── preparar_consumo_dashboard.py
+├── prototipo_pagina01.py
+├── prototipo_pagina02.py
+├── prototipo_pagina03.py
+├── prototipo_paginas.zip
+├── README.md
+├── requirements.txt
+├── testes_pontuais.py
+└── tests
+    ├── test_geojson_m2.py
+    ├── test_loader_geojson.py
+    ├── test_m2_reuso.py
+    └── test_r04_synthetic.py
+
+16 directories, 124 files
