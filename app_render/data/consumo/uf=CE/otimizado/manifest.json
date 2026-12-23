@@ -1,0 +1,232 @@
+{
+  "versao_preparador": "1.2.0",
+  "uf": "CE",
+  "gerado_em_utc": "2026-12-22T12:46:41.529953+00:00",
+  "origem": "data/consumo/uf=CE",
+  "arquivos_originais": {
+    "painel": {
+      "arquivo": "painel_municipal.parquet",
+      "tamanho_bytes": 1600923,
+      "modificado_em_utc": "2026-11-14T14:09:27.131030+00:00"
+    },
+    "faixa": {
+      "arquivo": "faixa_etaria_municipal.parquet",
+      "tamanho_bytes": 191837,
+      "modificado_em_utc": "2026-11-14T14:09:27.157012+00:00"
+    },
+    "grupo": {
+      "arquivo": "desempenho_grupos_municipal.parquet",
+      "tamanho_bytes": 11835630,
+      "modificado_em_utc": "2026-11-14T14:09:27.415835+00:00"
+    },
+    "dsp": {
+      "arquivo": "desempenho_sexo_faixa_etaria_municipal.parquet",
+      "tamanho_bytes": 14305523,
+      "modificado_em_utc": "2026-11-14T14:09:29.204622+00:00"
+    }
+  },
+  "configuracao": {
+    "layout": "otimizado",
+    "row_group_size": 100000,
+    "compression": "snappy",
+    "use_dictionary": true,
+    "use_threads": false,
+    "downcast_na_gravacao": false,
+    "normalizacao_referencia": {
+      "RESIDENCIA": "ESC"
+    },
+    "referencias": [
+      "ESC",
+      "PROVA"
+    ]
+  },
+  "colunas_projetadas": {
+    "painel": [
+      "ano",
+      "CO_MUNICIPIO_TERRITORIO",
+      "TIPO_REFERENCIA_TERRITORIAL",
+      "n_participantes",
+      "n_presentes",
+      "n_ausentes",
+      "n_masculino",
+      "n_feminino",
+      "n_faixa_etaria_informada",
+      "n_escola_federal",
+      "n_escola_estadual",
+      "n_escola_municipal",
+      "n_escola_privada",
+      "n_escola_nao_informada",
+      "media_redacao",
+      "n_validos_redacao",
+      "media_objetiva",
+      "n_validos_objetiva",
+      "media_cn",
+      "n_validos_cn",
+      "media_ch",
+      "n_validos_ch",
+      "media_lc",
+      "n_validos_lc",
+      "media_mt",
+      "n_validos_mt"
+    ],
+    "faixa": [
+      "ano",
+      "CO_MUNICIPIO_TERRITORIO",
+      "TIPO_REFERENCIA_TERRITORIAL",
+      "TP_FAIXA_ETARIA",
+      "n_participantes"
+    ],
+    "grupo": [
+      "ano",
+      "CO_MUNICIPIO_TERRITORIO",
+      "TIPO_REFERENCIA_TERRITORIAL",
+      "tipo_grupo",
+      "grupo",
+      "disciplina",
+      "media",
+      "n_validos",
+      "mediana",
+      "std",
+      "q1",
+      "q3"
+    ],
+    "dsp": [
+      "ano",
+      "CO_MUNICIPIO_TERRITORIO",
+      "TIPO_REFERENCIA_TERRITORIAL",
+      "sexo",
+      "faixa_etaria",
+      "disciplina",
+      "n_participantes",
+      "n_validos",
+      "media",
+      "std"
+    ]
+  },
+  "arquivos_gerados": [
+    {
+      "base": "painel",
+      "referencia": "ESC",
+      "arquivo": "otimizado/painel_ESC.parquet",
+      "linhas": 5981,
+      "colunas": 26,
+      "row_groups": 1,
+      "row_group_linhas_max": 5981,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 0.33,
+      "hash_soma_uint64": 14021725473244893749,
+      "hash_xor_uint64": 7216801609755562971,
+      "validacao": "OK"
+    },
+    {
+      "base": "painel",
+      "referencia": "PROVA",
+      "arquivo": "otimizado/painel_PROVA.parquet",
+      "linhas": 1914,
+      "colunas": 26,
+      "row_groups": 1,
+      "row_group_linhas_max": 1914,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 0.191,
+      "hash_soma_uint64": 12299404462035573547,
+      "hash_xor_uint64": 16604653584265064481,
+      "validacao": "OK"
+    },
+    {
+      "base": "faixa",
+      "referencia": "ESC",
+      "arquivo": "otimizado/faixa_ESC.parquet",
+      "linhas": 54181,
+      "colunas": 5,
+      "row_groups": 1,
+      "row_group_linhas_max": 54181,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 0.123,
+      "hash_soma_uint64": 10143056864432500594,
+      "hash_xor_uint64": 3578899333787814364,
+      "validacao": "OK"
+    },
+    {
+      "base": "faixa",
+      "referencia": "PROVA",
+      "arquivo": "otimizado/faixa_PROVA.parquet",
+      "linhas": 32229,
+      "colunas": 5,
+      "row_groups": 1,
+      "row_group_linhas_max": 32229,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 0.075,
+      "hash_soma_uint64": 9733678757806042392,
+      "hash_xor_uint64": 8887619630089378786,
+      "validacao": "OK"
+    },
+    {
+      "base": "grupo",
+      "referencia": "ESC",
+      "arquivo": "otimizado/grupo_ESC.parquet",
+      "linhas": 261153,
+      "colunas": 12,
+      "row_groups": 3,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 5.661,
+      "hash_soma_uint64": 3184159484410928008,
+      "hash_xor_uint64": 1804073744435816580,
+      "validacao": "OK"
+    },
+    {
+      "base": "grupo",
+      "referencia": "PROVA",
+      "arquivo": "otimizado/grupo_PROVA.parquet",
+      "linhas": 182285,
+      "colunas": 12,
+      "row_groups": 2,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 4.682,
+      "hash_soma_uint64": 5965740403678571177,
+      "hash_xor_uint64": 17012923957891417621,
+      "validacao": "OK"
+    },
+    {
+      "base": "dsp",
+      "referencia": "ESC",
+      "arquivo": "otimizado/dsp_ESC.parquet",
+      "linhas": 362388,
+      "colunas": 10,
+      "row_groups": 4,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 4.516,
+      "hash_soma_uint64": 15896751040332760680,
+      "hash_xor_uint64": 5345551359121271206,
+      "validacao": "OK"
+    },
+    {
+      "base": "dsp",
+      "referencia": "PROVA",
+      "arquivo": "otimizado/dsp_PROVA.parquet",
+      "linhas": 263175,
+      "colunas": 10,
+      "row_groups": 3,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 4.684,
+      "hash_soma_uint64": 6601659762808018201,
+      "hash_xor_uint64": 6388364138902608273,
+      "validacao": "OK"
+    }
+  ],
+  "validacao_geral": {
+    "quantidade_arquivos": 8,
+    "todos_validos": true
+  }
+}

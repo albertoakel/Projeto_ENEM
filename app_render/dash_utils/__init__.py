@@ -1,1 +1,1 @@
-"""Utilitários do Dashboard ENEM."""
+"""Utilitários do pipeline ENEM (pacote para aplicação do patch)."""

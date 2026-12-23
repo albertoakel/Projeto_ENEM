@@ -1,0 +1,244 @@
+/* update: 18/12/2026 - 11:32 (UTC-3) */
+/* =====================================================================
+   DASHBOARD ENEM — BASE VISUAL COMPARTILHADA
+
+   Responsabilidade:
+   Reunir os estilos estruturais e os componentes visuais reutilizáveis
+   pelas Páginas 1, 2 e 3.
+
+   Aplicação atual:
+   - Página 1: container, filtros, cabeçalhos, KPIs, cartões e notas;
+   - Página 2: container e barra de filtros;
+   - Página 3: poderá reutilizar os mesmos componentes.
+
+   Convenção:
+   - Classes compartilhadas começam com .dash-;
+   - Classes específicas ficam nos arquivos pagina1.css, pagina2.css etc.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. ESTRUTURA GERAL DA APLICAÇÃO
+
+   Responsabilidade: controlar largura, centralização, espaçamento externo,
+   tipografia e cor padrão do container que envolve cada prévia.
+   Aplicação: wrapper principal das Páginas 1 e 2; reutilizável na Página 3.
+   Classe Python: dash-app-container.
+   --------------------------------------------------------------------- */
+.dash-app-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 28px 36px;
+    box-sizing: border-box;
+    color: #333333;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BARRA GLOBAL DE FILTROS E CONTROLES
+
+   Responsabilidade: organizar filtros globais em linha, permitindo quebra
+   automática em telas menores.
+   Aplicação: seleção de UF, referência territorial e ano nas Páginas 1 e 2.
+   Classes Python: dash-global-controls e dash-control.
+   Observação: a Página 1 pode sobrescrever a grade em pagina1.css; a Página 2
+   mantém suas propriedades inline específicas sem perder a base tipográfica.
+   --------------------------------------------------------------------- */
+.dash-global-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 18px 28px 8px;
+    box-sizing: border-box;
+}
+
+.dash-control {
+    flex: 1 1 260px;
+    max-width: 360px;
+}
+
+.dash-control label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. CABEÇALHO DE PÁGINA
+
+   Responsabilidade: padronizar o espaçamento e a hierarquia do título,
+   identificador superior (eyebrow) e subtítulo.
+   Aplicação atual: cabeçalho do Módulo 2 da Página 1.
+   Reutilização prevista: cabeçalhos equivalentes nas Páginas 2 e 3.
+   Classes: dash-page-header, dash-eyebrow e dash-page-subtitle.
+   --------------------------------------------------------------------- */
+.dash-page {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.dash-page .dash-page-header {
+    margin: 20px 0 24px;
+}
+
+.dash-page .dash-eyebrow {
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .09em;
+}
+
+.dash-page .dash-page-header h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.15;
+}
+
+.dash-page .dash-page-subtitle {
+    margin: 9px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. GRADE E CARTÕES DE INDICADORES (KPIs)
+
+   Responsabilidade: definir a grade padrão de indicadores e a aparência
+   básica dos cartões, rótulos, valores e descrições.
+   Aplicação atual: indicadores territoriais do Módulo 2 da Página 1.
+   Reutilização prevista: indicadores das Páginas 2 e 3.
+   Classes: dash-kpi-grid, dash-kpi-card, dash-kpi-title,
+   dash-kpi-value e dash-kpi-description.
+   --------------------------------------------------------------------- */
+.dash-page .dash-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.dash-page .dash-kpi-card,
+.dash-page .dash-content-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.dash-page .dash-kpi-card {
+    min-height: 112px;
+    padding: 18px 20px;
+}
+
+.dash-page .dash-kpi-title {
+    margin: 0 0 9px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dash-page .dash-kpi-value {
+    color: #1f2937;
+    font-size: clamp(23px, 2.4vw, 30px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.dash-page .dash-kpi-description {
+    margin: 8px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. CARTÕES DE CONTEÚDO E CABEÇALHOS DE SEÇÃO
+
+   Responsabilidade: fornecer estrutura visual comum para painéis de
+   gráficos, mapas, tabelas e respectivos títulos/subtítulos.
+   Aplicação atual: cartões do Módulo 2 da Página 1 e cartões dos módulos
+   da Página 1 que usam a classe dash-content-card.
+   Classes: dash-content-card e dash-section-heading.
+   --------------------------------------------------------------------- */
+.dash-page .dash-content-card {
+    padding: 22px 22px 18px;
+}
+
+.dash-page .dash-section-heading h2 {
+    margin: 0 0 5px;
+    color: #1f2937;
+    font-size: 19px;
+}
+
+.dash-page .dash-section-heading p {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. NOTAS METODOLÓGICAS
+
+   Responsabilidade: destacar observações de método, limitações de cobertura
+   e orientações de leitura abaixo de gráficos ou indicadores.
+   Aplicação atual: Módulos 1, 2 e 3 da Página 1.
+   Reutilização prevista: notas equivalentes nas Páginas 2 e 3.
+   Classe: dash-method-note.
+   --------------------------------------------------------------------- */
+.dash-page .dash-method-note {
+    margin-top: 10px;
+    padding: 13px 15px;
+    border-left: 3px solid #2d7f8d;
+    border-radius: 5px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.dash-page .dash-method-note p {
+    margin: 5px 0 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. COMPORTAMENTO RESPONSIVO DOS COMPONENTES COMPARTILHADOS
+
+   Responsabilidade: reduzir colunas de KPIs e ajustar espaçamentos em
+   tablets e celulares.
+   Aplicação: qualquer página que utilize as classes dash-* acima.
+   --------------------------------------------------------------------- */
+@media (max-width: 1050px) {
+    .dash-page .dash-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dash-app-container,
+    .dash-global-controls {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .dash-page .dash-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-page .dash-content-card {
+        padding: 14px 10px;
+    }
+}

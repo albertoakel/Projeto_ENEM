@@ -13,6 +13,36 @@ UFS = {
     "TO": "Tocantins",
 }
 
+CAPITAIS_UFS = {
+    "AC": ["Rio Branco", "RIO BRANCO"],
+    "AL": ["Maceió", "MACEIO"],
+    "AP": ["Macapá", "MACAPA"],
+    "AM": ["Manaus", "MANAUS"],
+    "BA": ["Salvador", "SALVADOR"],
+    "CE": ["Fortaleza", "FORTALEZA"],
+    "DF": ["Brasília", "BRASILIA"],
+    "ES": ["Vitória", "VITORIA"],
+    "GO": ["Goiânia", "GOIANIA"],
+    "MA": ["São Luís", "SAO LUIS"],
+    "MT": ["Cuiabá", "CUIABA"],
+    "MS": ["Campo Grande", "CAMPO GRANDE"],
+    "MG": ["Belo Horizonte", "BELO HORIZONTE"],
+    "PA": ["Belém", "BELEM"],
+    "PB": ["João Pessoa", "JOAO PESSOA"],
+    "PR": ["Curitiba", "CURITIBA"],
+    "PE": ["Recife", "RECIFE"],
+    "PI": ["Teresina", "TERESINA"],
+    "RJ": ["Rio de Janeiro", "RIO DE JANEIRO"],
+    "RN": ["Natal", "NATAL"],
+    "RS": ["Porto Alegre", "PORTO ALEGRE"],
+    "RO": ["Porto Velho", "PORTO VELHO"],
+    "RR": ["Boa Vista", "BOA VISTA"],
+    "SC": ["Florianópolis", "FLORIANOPOLIS"],
+    "SP": ["São Paulo", "SAO PAULO"],
+    "SE": ["Aracaju", "ARACAJU"],
+    "TO": ["Palmas", "PALMAS"]
+}
+
 
 def nome_uf(sigla: str) -> str:
     """Retorna o nome da UF a partir da sigla, validando a entrada."""
@@ -20,3 +50,9 @@ def nome_uf(sigla: str) -> str:
     if codigo not in UFS:
         raise ValueError(f"UF inválida: {sigla!r}")
     return UFS[codigo]
+
+def obter_capital(uf: str) -> list | None:
+    """
+    Retorna os nomes da capital nos formatos original e normalizado.
+    """
+    return CAPITAIS_UFS.get(str(uf).strip().upper())

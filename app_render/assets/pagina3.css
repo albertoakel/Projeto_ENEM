@@ -1,0 +1,1510 @@
+/* update: 18/12/2026 - 14:21 (UTC-3) */
+/* Página 03 — estilos próprios. Compatível com base.css das Páginas 01 e 02. */
+:root {
+  --p3-ink: #0f172a;
+  --p3-text: #334155;
+  --p3-muted: #64748b;
+  --p3-border: #e2e8f0;
+  --p3-soft: #f8fafc;
+  --p3-blue: #345995;
+  --p3-white: #ffffff;
+}
+
+.prototipo-container.p3-prototipo-container,
+.pagina-desempenho {
+  background: #f8fafc;
+  color: var(--p3-ink);
+  font-family: Arial, sans-serif;
+}
+
+.p3-barra-controles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 14px;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 16px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--p3-border);
+}
+
+.p3-barra-controles .controle-prototipo label {
+  display: block;
+  margin: 0 0 6px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Cabeçalho compacto: título à esquerda e metadados à direita. */
+.p3-cabecalho-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  margin: 0 0 10px;
+}
+
+.p3-page-header {
+  min-width: 0;
+  margin: 0;
+}
+
+.p3-page-header .eyebrow,
+.eyebrow {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.p3-page-header .eyebrow {
+  margin-bottom: 5px;
+}
+
+.p3-page-header h1 {
+  margin: 0 0 4px;
+  color: var(--p3-ink);
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.p3-page-header .subtitulo-pagina {
+  margin: 0;
+  color: var(--p3-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.p3-cabecalho-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  margin: 0;
+  padding: 4px 0;
+  color: var(--p3-muted);
+}
+
+.p3-ano-destaque {
+  text-align: right;
+}
+
+.p3-ano-label,
+.p3-meta-label {
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+
+.p3-ano-valor {
+  color: var(--p3-ink);
+  font-size: 25px;
+  line-height: 1.1;
+  font-weight: 750;
+}
+
+.p3-meta-disciplina {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 120px;
+}
+
+.p3-meta-disciplina strong {
+  color: #334155;
+  font-size: 13px;
+}
+
+.p3-module-section {
+  margin: 12px 0 16px;
+  padding: 16px 17px 15px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--p3-border);
+  border-radius: 13px;
+}
+
+.p3-cabecalho-secao {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 13px;
+}
+
+.p3-numero-secao {
+  display: flex;
+  flex: 0 0 31px;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  color: #345995;
+  background: #edf3f8;
+  border: 1px solid #d7e3f0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.p3-cabecalho-secao .section-heading h2 {
+  margin: 0 0 4px;
+  color: var(--p3-ink);
+  font-size: 26 px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.p3-cabecalho-secao .section-heading p {
+  margin: 0;
+  color: var(--p3-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.p3-modulo-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p3-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(145px, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.p3-kpi-grid .kpi-card {
+  min-height: 88px;
+  padding: 12px 14px;
+  background: #f8fbff;
+  border: 1px solid #dce7f3;
+  border-left: 3px solid #345995;
+  border-radius: 10px;
+}
+
+.p3-kpi-grid .kpi-titulo {
+  margin: 0 0 5px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.p3-kpi-grid .kpi-valor {
+  color: #0f172a;
+  font-size: 23px;
+  line-height: 1.12;
+  font-weight: 750;
+}
+
+.p3-kpi-grid .kpi-descricao {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.content-card.p3-card {
+  min-width: 0;
+  padding: 13px 14px 10px;
+  background: #ffffff;
+  border: 1px solid var(--p3-border);
+  border-radius: 11px;
+}
+
+.p3-m1-topo-grafico {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.p3-grafico-titulo {
+  color: #1e293b;
+  font-size: 24 px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.p3-grafico-titulo2 {
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.p3-grafico-subtitulo,
+.p3-legenda-textual {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.p3-controle-comparacao {
+  flex: 0 1 390px;
+  min-width: 220px;
+}
+
+.p3-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.p3-nota {
+  padding: 10px 13px;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e5eaf0;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.p3-nota strong {
+  display: block;
+  margin: 0 0 4px;
+  color: #334155;
+  font-size: 11px;
+}
+
+.p3-nota p {
+  margin: 2px 0;
+}
+
+.p3-m2-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, .95fr) minmax(350px, 1.05fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.p3-mapa-card,
+.p3-ranking-card {
+  min-width: 0;
+}
+
+.p3-tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.p3-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  color: #334155;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-tabela th {
+  padding: 8px 7px;
+  color: #475569;
+  background: #f1f5f9;
+  border-bottom: 1px solid #dbe3ec;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.p3-tabela td {
+  padding: 7px;
+  border-bottom: 1px solid #edf0f4;
+  white-space: nowrap;
+}
+
+.p3-tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.p3-destaque {
+  margin-top: 12px;
+  padding: 11px 13px;
+  color: #334155;
+  background: #f7faff;
+  border: 1px solid #dce7f3;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.p3-destaque strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #244879;
+  font-size: 11px;
+}
+
+.p3-destaque ul {
+  margin: 4px 0 0 17px;
+  padding: 0;
+}
+
+.p3-destaque li {
+  margin: 3px 0;
+}
+
+.p3-m3-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.p3-controle-local {
+  margin: 0 0 7px;
+}
+
+.p3-resumo-tabela {
+  max-width: 700px;
+}
+
+.p3-sem-dados {
+  padding: 18px 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.p3-m4-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, .33fr) minmax(0, 1fr) minmax(230px, .34fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.p3-relacao-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p3-stat-label {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.p3-stat-valor {
+  margin-top: 4px;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-stat-descricao {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.p3-relacao-kpi {
+  padding: 12px 13px;
+  background: #f8fbff;
+  border: 1px solid #dce7f3;
+  border-radius: 10px;
+}
+
+.p3-relacao-grafico {
+  min-width: 0;
+}
+
+.p3-nota-geral {
+  margin: 14px 0 22px;
+  padding: 12px 15px;
+  background: #f8fafc;
+  border: 1px solid var(--p3-border);
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.p3-nota-geral strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+}
+
+.p3-nota-geral p {
+  margin: 4px 0;
+}
+
+@media (max-width: 1120px) {
+  .p3-m4-grid {
+    grid-template-columns: minmax(200px, .36fr) minmax(0, 1fr);
+  }
+  .p3-m4-grid .p3-destaque {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .p3-barra-controles {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+  .p3-m2-grid,
+  .p3-m3-grid {
+    grid-template-columns: 1fr;
+  }
+  .p3-m4-grid {
+    grid-template-columns: 1fr;
+  }
+  .p3-m4-grid .p3-destaque {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .p3-cabecalho-topo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .p3-cabecalho-meta {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .p3-barra-controles {
+    grid-template-columns: 1fr;
+    padding: 12px 14px;
+  }
+  .p3-module-section {
+    padding: 12px 10px;
+  }
+  .p3-page-header h1 {
+    font-size: 22px;
+  }
+  .p3-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .p3-m1-topo-grafico {
+    flex-direction: column;
+  }
+  .p3-controle-comparacao {
+    width: 100%;
+    min-width: 0;
+    flex-basis: auto;
+  }
+  .p3-cabecalho-meta {
+    justify-content: space-between;
+  }
+}
+
+ Fallbacks leves caso a prévia seja executada sem todas as regras do base.css.
+/*.pagina-fase2.pagina-desempenho {*/
+/*  max-width: 1720px;*/
+/*  margin: 0 auto;*/
+/*  padding: 20px 22px 34px;*/
+/*}*/
+
+.p3-prototipo-container {
+  min-height: 100vh;
+}
+
+@media (max-width: 620px) {
+  .pagina-fase2.pagina-desempenho {
+    padding: 14px 11px 24px;
+  }
+}
+
+
+/* Módulo 1 — evolução histórica e tabela de tendências */
+.p3-tabela-tendencias-card {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--p3-border);
+  min-width: 0;
+}
+
+.p3-tabela-tendencias-card .p3-grafico-titulo {
+  margin-bottom: 8px;
+}
+
+.p3-tabela-tendencias-card .p3-tabela-wrap {
+  overflow-x: auto;
+}
+
+.p3-tabela-tendencias {
+  min-width: 940px;
+}
+
+.p3-tabela-tendencias th,
+.p3-tabela-tendencias td {
+  padding: 8px 9px;
+  text-align: right;
+}
+
+.p3-tabela-tendencias th:first-child,
+.p3-tabela-tendencias td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.p3-tabela-tendencias td {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .p3-tabela-tendencias {
+    min-width: 900px;
+  }
+}
+
+/* Módulo 1 — KPIs históricos e comparações municipais */
+.p3-kpi-card-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.p3-kpi-duas-medias {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, .9fr);
+  align-items: center;
+  gap: 13px;
+  margin: 3px 0 1px;
+}
+
+.p3-kpi-media-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p3-kpi-periodo-label {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.p3-kpi-valor-principal {
+  color: #0f172a;
+  font-size: 25px;
+  line-height: 1.08;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-kpi-valor-recente {
+  color: #334155;
+  font-size: 19px;
+  line-height: 1.1;
+  font-weight: 730;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-kpi-periodo-data {
+  color: #64748b;
+  font-size: 9px;
+}
+
+.p3-kpi-media-separador,
+.p3-capital-separador {
+  width: 1px;
+  height: 43px;
+  background: #cbd5e1;
+}
+
+.p3-kpi-card-media .kpi-descricao {
+  margin-top: 7px;
+}
+
+.p3-m1-inferior-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 12px;
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid var(--p3-border);
+  align-items: stretch;
+}
+
+.p3-m1-bloco-comparacao {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--p3-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.p3-m1-bloco-comparacao .p3-grafico-titulo {
+  margin-bottom: 4px;
+}
+
+.p3-comparacao-inclinacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 11px;
+}
+
+.p3-comparacao-cabecalho,
+.p3-comparacao-linha {
+  display: grid;
+  grid-template-columns: minmax(105px, .78fr) minmax(130px, 1.5fr) minmax(92px, .72fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.p3-barra-col-titulo {
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.p3-barra-variacao {
+  text-align: right;
+}
+
+.p3-comparacao-linha {
+  min-height: 25px;
+}
+
+.p3-barra-municipio {
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.p3-barra-trilho {
+  position: relative;
+  height: 21px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #edf2f7;
+}
+
+.p3-barra-valor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 5px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+.p3-barra-zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #64748b;
+  opacity: .65;
+  pointer-events: none;
+}
+
+.p3-barra-variacao {
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-capital-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 10px;
+}
+
+.p3-capital-metricas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) minmax(105px, .86fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.p3-capital-metrica {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 67px;
+  padding: 8px;
+  border-radius: 9px;
+  background: #f5f8fc;
+}
+
+.p3-capital-label {
+  color: #475569;
+  font-size: 10px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.p3-capital-valor {
+  color: #0f172a;
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-capital-resultado {
+  display: flex;
+  min-height: 67px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  border-radius: 9px;
+  background: #f1f7f3;
+}
+
+.p3-capital-diferenca {
+  font-size: 21px;
+  line-height: 1.1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-comparacao-positiva { color: #147a42; }
+.p3-comparacao-negativa { color: #b45309; }
+.p3-comparacao-neutra { color: #475569; }
+
+.p3-capital-diferenca-absoluta {
+  margin-top: 3px;
+  color: #475569;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.p3-capital-texto {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.p3-capital-info-icone {
+  flex: 0 0 auto;
+  color: #345995;
+  font-weight: 700;
+}
+
+.p3-capital-periodo {
+  color: #64748b;
+  font-size: 9px;
+}
+
+@media (max-width: 900px) {
+  .p3-m1-inferior-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .p3-kpi-duas-medias {
+    gap: 8px;
+  }
+  .p3-kpi-valor-principal { font-size: 22px; }
+  .p3-kpi-valor-recente { font-size: 17px; }
+  .p3-comparacao-cabecalho,
+  .p3-comparacao-linha {
+    grid-template-columns: minmax(82px, .8fr) minmax(90px, 1fr) minmax(76px, .7fr);
+    gap: 6px;
+  }
+  .p3-capital-metricas {
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  }
+  .p3-capital-resultado {
+    grid-column: 1 / -1;
+    min-height: 52px;
+  }
+}
+
+/* Módulo 2 — indicadores territoriais e ranking Top 5 em barras */
+.p3-m2-controle {
+  margin: 0 0 8px;
+}
+
+.p3-indicadores-territoriais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.p3-indicadores-territoriais label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.p3-ranking-subtitulo {
+  margin: 3px 0 12px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.p3-ranking-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.p3-rank-item {
+  min-width: 0;
+}
+
+.p3-rank-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.p3-rank-nome {
+  overflow: hidden;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p3-rank-valor {
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-rank-trilho {
+  width: 100%;
+  height: 15px;
+  overflow: hidden;
+  background: #f1f3f5;
+  border-radius: 5px;
+}
+
+.p3-rank-preenchimento {
+  height: 100%;
+  min-width: 3px;
+  border-radius: 5px;
+}
+
+.p3-rank-rodape {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 3px;
+}
+
+.p3-rank-detalhe {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-rank-participacoes {
+  color: #94a3b8;
+  font-size: 10px;
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  .p3-indicadores-territoriais {
+    gap: 7px 12px;
+    font-size: 12px;
+  }
+  .p3-rank-nome { font-size: 12px; }
+  .p3-rank-valor { font-size: 14px; }
+}
+
+/* Módulo 3 — leitura sintética da desigualdade */
+.p3-m3-body { gap: 13px; }
+.p3-m3-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.p3-m3-kpi { min-height: 102px; padding: 13px 16px; border: 1px solid var(--p3-border); border-radius: 11px; background: #fff; }
+.p3-m3-kpi-orange { border-left: 4px solid #D97732; background: #FFFCF9; }
+.p3-m3-kpi-neutral { border-left: 4px solid #7A5195; background: #FCFAFD; }
+.p3-m3-kpi-label { color: #64748b; font-size: 11px; font-weight: 700; }
+.p3-m3-kpi-value { margin-top: 5px; color: #172033; font-size: 27px; line-height: 1.1; font-weight: 780; font-variant-numeric: tabular-nums; }
+.p3-m3-kpi-help { margin-top: 5px; color: #64748b; font-size: 10px; }
+.p3-m3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; align-items: stretch; }
+.p3-m3-card { min-width: 0; padding: 15px 0px 12px !important; }
+.p3-m3-eyebrow { margin-bottom: 5px; color: #C06B2D; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.p3-m3-eyebrow.purple { color: #7A5195; }
+.p3-m3-insight { margin-top: 3px; padding: 10px 12px; border-radius: 8px; background: #FFF7F0; color: #68452E; font-size: 11px; line-height: 1.5; }
+.p3-m3-footnote { margin-top: 3px; color: #64748b; font-size: 10px; line-height: 1.45; }
+.p3-m3-method { padding: 9px 12px; border-top: 1px solid var(--p3-border); color: #64748b; font-size: 10px; line-height: 1.45; }
+@media (max-width: 900px) { .p3-m3-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .p3-m3-kpis { grid-template-columns: 1fr; } }
+
+
+/* ===== Estilos consolidados do Módulo 3 ===== */
+/* Módulo 3 — controles segmentados */
+.p3-segmented-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 5px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.p3-segmented-control label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 13px;
+    margin: 0;
+    border-right: 1px solid #e5e9ef;
+    color: #536174;
+    background: #ffffff;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.p3-segmented-control label:last-child {
+    border-right: 0;
+}
+
+.p3-segmented-control label:has(input:checked) {
+    color: #ffffff;
+    background: #345995;
+    font-weight: 600;
+}
+
+.p3-segmented-control input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.p3-segmented-control label:focus-within {
+    outline: 2px solid #8fb5e8;
+    outline-offset: -2px;
+    z-index: 1;
+}
+
+.p3-m3-controle-label {
+    margin-bottom: 3px;
+    color: #667085;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.p3-m3-controle-dimensao {
+    margin: 8px 0 5px;
+}
+
+@media (max-width: 640px) {
+    .p3-segmented-control {
+        width: 100%;
+    }
+    .p3-segmented-control label {
+        flex: 1 1 auto;
+        padding: 7px 9px;
+    }
+}
+
+
+/* Correção estrutural: disciplina acima; dois cards na mesma linha. */
+.p3-m3-body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    width: 100%;
+}
+.p3-m3-controles {
+    width: 100%;
+    margin: 0 0 2px;
+}
+.p3-m3-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 14px;
+    width: 100%;
+}
+.p3-m3-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+}
+.p3-m3-card .dash-graph,
+.p3-m3-card .js-plotly-plot,
+.p3-m3-card .plot-container {
+    width: 100% !important;
+}
+@media (max-width: 900px) {
+    .p3-m3-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+
+/* Módulo 3 — alinhamento fino dos dois gráficos */
+.p3-m3-card-header {
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  padding-inline: 16px;
+    box-sizing: border-box;
+}
+
+.p3-m3-titulo-controle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    min-height: 36px;
+}
+.p3-m3-titulo-controle-row .p3-grafico-titulo2 {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+.p3-m3-titulo-controle-row .p3-segmented-dimensao {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 58%;
+    margin: 0;
+}
+.p3-m3-titulo-controle-row .p3-segmented-dimensao label {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 10px;
+}
+.p3-m3-card .p3-grafico-subtitulo {
+    min-height: 28px;
+    margin-top: 4px;
+}
+.p3-m3-card .dash-graph {
+    flex: 0 0 auto;
+}
+@media (max-width: 1100px) {
+    .p3-m3-titulo-controle-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+    .p3-m3-titulo-controle-row .p3-segmented-dimensao {
+        max-width: 100%;
+    }
+}
+@media (max-width: 640px) {
+    .p3-m3-card-header {
+        min-height: 0;
+    }
+    .p3-m3-titulo-controle-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .p3-m3-titulo-controle-row .p3-segmented-dimensao {
+        width: 100%;
+    }
+}
+
+
+/* Módulo 3 — KPIs agrupados por gráfico de referência */
+.p3-m3-kpi-groups-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px; margin: 12px 0 16px; align-items: stretch;
+}
+.p3-m3-kpi-group {
+    min-width: 0; border: 1px solid #E7E9EE; border-radius: 12px;
+    padding: 12px 14px; background: #FFFFFF;
+}
+.p3-m3-kpi-territorial {
+    border-color: #F0D2B6; background: linear-gradient(135deg, #FFFCF8, #FFF7ED);
+}
+.p3-m3-kpi-groups {
+    border-color: #DCCCEF; background: linear-gradient(135deg, #FCFAFF, #F6F0FC);
+}
+.p3-m3-kpi-group-heading { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.p3-m3-kpi-group-title { font-size: 10px; font-weight: 800; letter-spacing: .055em; color: #B65D16; }
+.p3-m3-kpi-groups .p3-m3-kpi-group-title { color: #7541A5; }
+.p3-m3-kpi-group-subtitle, .p3-m3-kpi-group-foot { color: #758092; font-size: 10px; }
+.p3-m3-kpi-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.p3-m3-kpi-items-single { grid-template-columns: minmax(0, 1fr); }
+.p3-m3-kpi-card { min-width: 0; padding: 8px 10px; border-left: 2px solid #E9B27E; }
+.p3-m3-kpi-card-purple { border-left-color: #9A78C2; }
+.p3-m3-kpi-label { color: #475467; font-size: 11px; font-weight: 650; line-height: 1.3; }
+.p3-m3-kpi-value { color: #C66A16; font-size: clamp(20px, 2vw, 28px); font-weight: 800; line-height: 1.25; margin: 4px 0; overflow-wrap: anywhere; }
+.p3-m3-kpi-groups .p3-m3-kpi-value { color: #7541A5; }
+.p3-m3-kpi-help { color: #778294; font-size: 10px; line-height: 1.35; }
+.p3-m3-kpi-group-foot { margin: 8px 0 0 10px; }
+@media (max-width: 1050px) { .p3-m3-kpi-groups-row { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .p3-m3-kpi-items { grid-template-columns: 1fr; }
+  .p3-m3-kpi-card { border-left: 0; border-top: 1px solid #E9B27E; padding: 9px 2px; }
+}
+
+/* Módulo 3 — composição horizontal do cabeçalho e KPIs.
+   O HTML já possui três filhos diretos em .p3-m3-top-row:
+   identificação/disciplina, KPIs territoriais e KPI de grupos. */
+.p3-m3-top-row {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 0.88fr) minmax(460px, 1.42fr) minmax(310px, 1.08fr) !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+    width: 100%;
+    margin: 0 0 14px;
+}
+
+.p3-m3-top-row > .p3-m3-top-identificacao,
+.p3-m3-top-row > .p3-m3-kpi-group {
+    min-width: 0;
+    min-height: 138px;
+    margin: 0 !important;
+}
+
+.p3-m3-top-row > .p3-m3-top-identificacao {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4px 5px 8px 0;
+}
+
+.p3-m3-top-identificacao .p3-cabecalho-secao {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0 0 14px;
+}
+
+.p3-m3-top-identificacao .section-heading {
+    min-width: 0;
+}
+
+.p3-m3-top-identificacao .section-heading h2 {
+    margin: 0;
+}
+
+.p3-m3-top-identificacao .section-heading p {
+    margin: 4px 0 0;
+}
+
+.p3-m3-top-identificacao .p3-m3-eyebrow {
+    margin: 0 0 2px;
+}
+
+.p3-m3-top-identificacao .p3-segmented-disciplina {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 3px;
+}
+
+.p3-m3-top-row > .p3-m3-kpi-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 11px 13px;
+}
+
+.p3-m3-top-row .p3-m3-kpi-group-heading {
+    margin-bottom: 7px;
+}
+
+.p3-m3-top-row .p3-m3-kpi-items {
+    flex: 1 1 auto;
+    align-items: center;
+}
+
+.p3-m3-top-row .p3-m3-kpi-card {
+    min-width: 0;
+    padding: 5px 9px;
+}
+
+.p3-m3-top-row .p3-m3-kpi-value {
+    font-size: clamp(19px, 1.65vw, 27px);
+}
+
+.p3-m3-top-row .p3-m3-kpi-card-purple {
+    display: grid;
+    grid-template-columns: minmax(82px, 0.65fr) minmax(0, 1.35fr);
+    align-items: center;
+    column-gap: 12px;
+    border-left: 0;
+    padding: 4px 5px;
+}
+
+.p3-m3-top-row .p3-m3-kpi-card-purple .p3-m3-kpi-value {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    font-size: clamp(27px, 2.15vw, 35px);
+    text-align: center;
+}
+
+.p3-m3-top-row .p3-m3-kpi-card-purple .p3-m3-kpi-label,
+.p3-m3-top-row .p3-m3-kpi-card-purple .p3-m3-kpi-help {
+    grid-column: 2;
+}
+
+.p3-m3-top-row .p3-m3-kpi-group-foot {
+    margin: 5px 0 0 5px;
+}
+
+@media (max-width: 1120px) {
+    .p3-m3-top-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+    }
+    .p3-m3-top-row > .p3-m3-top-identificacao {
+        grid-column: 1 / -1;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 760px) {
+    .p3-m3-top-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .p3-m3-top-row > .p3-m3-top-identificacao {
+        grid-column: auto;
+    }
+    .p3-m3-top-row .p3-m3-kpi-items {
+        grid-template-columns: 1fr;
+    }
+    .p3-m3-top-row .p3-m3-kpi-card {
+        border-left: 0;
+        border-top: 1px solid #E9B27E;
+        padding: 8px 2px;
+    }
+}
+
+
+/* ===== Estilos consolidados do Módulo 4 ===== */
+/* Módulo 4 — seletor segmentado e composição gráfico + evidências */
+.p3-m4-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+.p3-m4-seletor {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    padding: 2px 0 4px;
+}
+.p3-m4-eyebrow {
+    color: #9a6a35;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+.p3-m4-eyeblue {
+    color: #123370;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+.p3-m4-segmented {
+    margin-top: 2px;
+    width: fit-content;
+    max-width: 100%;
+}
+.p3-m4-segmented label {
+    min-width: 94px;
+    padding: 8px 15px;
+    font-size: 12px;
+}
+.p3-m4-resultados {
+    display: grid;
+    grid-template-columns: minmax(0, 2.25fr) minmax(245px, .85fr);
+    gap: 14px;
+    align-items: stretch;
+    width: 100%;
+}
+.p3-m4-grafico {
+    min-width: 0;
+    padding: 14px 16px 12px;
+}
+.p3-m4-grafico .dash-graph,
+.p3-m4-grafico .js-plotly-plot,
+.p3-m4-grafico .plot-container {
+    width: 100% !important;
+}
+.p3-m4-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #e1e6ee;
+    border-radius: 10px;
+    background: #fbfcfe;
+}
+.p3-m4-side-title {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 700;
+}
+.p3-m4-stat-card {
+    padding: 11px 12px;
+    border: 1px solid #e5eaf1;
+    border-left: 3px solid #345995;
+    border-radius: 7px;
+    background: #ffffff;
+}
+.p3-m4-stat-card .p3-stat-valor {
+    margin: 3px 0;
+    color: #345995;
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.15;
+}
+.p3-m4-stat-card .p3-stat-label {
+    color: #667085;
+    font-size: 11px;
+    font-weight: 650;
+}
+.p3-m4-stat-card .p3-stat-descricao {
+    color: #7b8797;
+    font-size: 10px;
+    line-height: 1.4;
+}
+.p3-m4-interpretacao-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f3f6fa;
+}
+.p3-m4-interpretacao {
+    color: #475467;
+    font-size: 11px;
+    line-height: 1.55;
+}
+.p3-m4-legenda-textual {
+    margin-top: 2px;
+    color: #7b8797;
+    font-size: 10px;
+    line-height: 1.45;
+}
+@media (max-width: 900px) {
+    .p3-m4-resultados { grid-template-columns: minmax(0, 1fr); }
+    .p3-m4-lateral { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .p3-m4-lateral > .p3-m4-side-title,
+    .p3-m4-interpretacao-wrap { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+    .p3-m4-segmented { width: 100%; }
+    .p3-m4-segmented label { min-width: 0; flex: 1 1 30%; padding: 8px 7px; }
+    .p3-m4-lateral { display: flex; }
+}
+
+
+/* Barra global de filtros: permanece visível durante a navegação da Página 03. */
+.p3-barra-controles {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: minmax(120px, .8fr) minmax(190px, 1.25fr) minmax(260px, 1.5fr) minmax(130px, .8fr);
+  align-items: end;
+  gap: 12px;
+  padding: 10px 22px;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--p3-border);
+  box-shadow: 0 3px 12px rgba(15,23,42,.06);
+  backdrop-filter: blur(8px);
+}
+.p3-global-disciplina {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin-top: 0;
+}
+.p3-global-disciplina label {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.p3-barra-controles .controle-prototipo:has(.p3-global-disciplina) label {
+  margin-bottom: 5px;
+}
+@media (max-width: 980px) {
+  .p3-barra-controles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p3-global-disciplina { flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+  .p3-barra-controles { grid-template-columns: 1fr; padding: 9px 12px; gap: 8px; }
+  .p3-global-disciplina label { flex: 1 1 30%; }
+}
+
+
+/* ---------------------------------------------------------------------
+   AJUSTE ESTRUTURAL — CONTAINER E FILTROS P3
+   Impede que a barra de seletores ultrapasse o limite de 1600px.
+   --------------------------------------------------------------------- */
+.prototipo-container.p3-prototipo-container {
+    width: 100%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.pagina-fase2.pagina-desempenho {
+    width: 100%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.p3-barra-controles {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+}

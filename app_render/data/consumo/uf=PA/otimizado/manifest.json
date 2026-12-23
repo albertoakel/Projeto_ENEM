@@ -1,32 +1,32 @@
 {
-  "versao_preparador": "1.1.0",
+  "versao_preparador": "1.2.0",
   "uf": "PA",
-  "gerado_em_utc": "2026-11-28T13:12:10.284223+00:00",
+  "gerado_em_utc": "2026-12-14T12:08:04.034155+00:00",
   "origem": "data/consumo/uf=PA",
   "arquivos_originais": {
     "painel": {
       "arquivo": "painel_municipal.parquet",
       "tamanho_bytes": 1242904,
-      "modificado_em_utc": "2026-11-14T19:55:45+00:00"
+      "modificado_em_utc": "2026-11-28T20:02:30.260261+00:00"
     },
     "faixa": {
       "arquivo": "faixa_etaria_municipal.parquet",
       "tamanho_bytes": 151608,
-      "modificado_em_utc": "2026-11-14T19:55:45+00:00"
+      "modificado_em_utc": "2026-11-28T20:02:30.175259+00:00"
     },
     "grupo": {
       "arquivo": "desempenho_grupos_municipal.parquet",
       "tamanho_bytes": 8990440,
-      "modificado_em_utc": "2026-11-14T19:55:46+00:00"
+      "modificado_em_utc": "2026-11-28T20:02:30.141258+00:00"
     },
     "dsp": {
       "arquivo": "desempenho_sexo_faixa_etaria_municipal.parquet",
       "tamanho_bytes": 10593576,
-      "modificado_em_utc": "2026-11-14T19:55:46+00:00"
+      "modificado_em_utc": "2026-11-28T20:02:30.174259+00:00"
     }
   },
   "configuracao": {
-    "formato": "ESC_PROVA_RG100000",
+    "layout": "otimizado",
     "row_group_size": 100000,
     "compression": "snappy",
     "use_dictionary": true,
@@ -46,6 +46,8 @@
       "CO_MUNICIPIO_TERRITORIO",
       "TIPO_REFERENCIA_TERRITORIAL",
       "n_participantes",
+      "n_presentes",
+      "n_ausentes",
       "n_masculino",
       "n_feminino",
       "n_faixa_etaria_informada",
@@ -107,11 +109,14 @@
       "referencia": "ESC",
       "arquivo": "otimizado/painel_ESC.parquet",
       "linhas": 5125,
-      "colunas": 24,
+      "colunas": 26,
       "row_groups": 1,
-      "tamanho_mb": 0.257,
-      "hash_soma_uint64": 13157105849490210116,
-      "hash_xor_uint64": 6552626948796085312,
+      "row_group_linhas_max": 5125,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 0.264,
+      "hash_soma_uint64": 11281618669915598212,
+      "hash_xor_uint64": 1441847125214416534,
       "validacao": "OK"
     },
     {
@@ -119,11 +124,14 @@
       "referencia": "PROVA",
       "arquivo": "otimizado/painel_PROVA.parquet",
       "linhas": 1339,
-      "colunas": 24,
+      "colunas": 26,
       "row_groups": 1,
-      "tamanho_mb": 0.143,
-      "hash_soma_uint64": 11649155130207209213,
-      "hash_xor_uint64": 12602510824040429737,
+      "row_group_linhas_max": 1339,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 0.145,
+      "hash_soma_uint64": 10178490519909066148,
+      "hash_xor_uint64": 6665619354224821468,
       "validacao": "OK"
     },
     {
@@ -133,6 +141,9 @@
       "linhas": 40659,
       "colunas": 5,
       "row_groups": 1,
+      "row_group_linhas_max": 40659,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
       "tamanho_mb": 0.094,
       "hash_soma_uint64": 17588641345942873063,
       "hash_xor_uint64": 3931092228045365505,
@@ -145,6 +156,9 @@
       "linhas": 23177,
       "colunas": 5,
       "row_groups": 1,
+      "row_group_linhas_max": 23177,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
       "tamanho_mb": 0.057,
       "hash_soma_uint64": 8516167501954685018,
       "hash_xor_uint64": 7258031355721351054,
@@ -157,7 +171,10 @@
       "linhas": 205400,
       "colunas": 12,
       "row_groups": 3,
-      "tamanho_mb": 4.284,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 4.288,
       "hash_soma_uint64": 2666680946455781559,
       "hash_xor_uint64": 6602577548169710879,
       "validacao": "OK"
@@ -169,7 +186,10 @@
       "linhas": 131814,
       "colunas": 12,
       "row_groups": 2,
-      "tamanho_mb": 3.457,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 3.458,
       "hash_soma_uint64": 13936630911664688147,
       "hash_xor_uint64": 13117229265106027979,
       "validacao": "OK"
@@ -181,7 +201,10 @@
       "linhas": 263761,
       "colunas": 10,
       "row_groups": 3,
-      "tamanho_mb": 3.222,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
+      "tamanho_mb": 3.228,
       "hash_soma_uint64": 4508641949741006091,
       "hash_xor_uint64": 10981785790140965475,
       "validacao": "OK"
@@ -193,6 +216,9 @@
       "linhas": 187444,
       "colunas": 10,
       "row_groups": 2,
+      "row_group_linhas_max": 100000,
+      "compression": "snappy",
+      "dictionary_columns_validated": [],
       "tamanho_mb": 3.477,
       "hash_soma_uint64": 969243322286495189,
       "hash_xor_uint64": 7290504266962405319,

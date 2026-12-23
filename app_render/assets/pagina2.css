@@ -1,0 +1,961 @@
+/* update: 21/12/2026 - 17:43 (UTC-3) */
+/* =====================================================================
+   DASHBOARD ENEM — PÁGINA 2: PERFIL DOS PARTICIPANTES E REDES ESCOLARES
+
+   Responsabilidade:
+   Estilizar somente os elementos específicos da Página 2. Os controles
+   globais e a estrutura externa são compartilhados por base.css.
+
+   Organização dos blocos:
+   - Módulo 1: composição temporal por sexo ou faixa etária;
+   - Módulos 2 e 3: desempenho por sexo e por faixa etária;
+   - Módulo 4: desempenho por dependência administrativa;
+   - Ajustes responsivos para tablets e celulares.
+
+   Convenção: classes específicas desta página começam com p2-.
+   ===================================================================== */
+
+/* Marcador numérico dos módulos: mesmo padrão visual aprovado na P1 e P3. */
+.p2-numero {
+    display: flex;
+    flex: 0 0 31px;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    color: #345995;
+    background: #edf3f8;
+    border: 1px solid #d7e3f0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================================
+   CABEÇALHO EDITORIAL DA PÁGINA 2
+   Mesmo padrão hierárquico das Páginas 1 e 3: identificação, título,
+   subtítulo e ano de referência alinhado à direita.
+   ===================================================================== */
+.p2-page-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 18px;
+    box-sizing: border-box;
+}
+
+.p2-page-header-main {
+    min-width: 0;
+}
+
+.p2-page-eyebrow {
+    margin: 0 0 6px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.p2-page-title {
+    margin: 0 0 5px;
+    color: #1f2937;
+    font-size: clamp(23px, 2.2vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+.p2-page-subtitle {
+    margin: 0;
+    color: #697586;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.p2-page-year {
+    min-width: 110px;
+    align-self: center;
+    text-align: right;
+}
+
+.p2-page-year-label {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: .06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.p2-page-year-value {
+    margin-top: 2px;
+    color: #1f2937;
+    font-size: clamp(25px, 2.3vw, 31px);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================================
+   MÓDULO 01 — COMPOSIÇÃO SOCIODEMOGRÁFICA
+
+   Responsabilidade:
+   Organizar um gráfico temporal de composição percentual, com alternância
+   entre sexo e faixa etária. O gráfico ocupa toda a largura do módulo.
+
+   Aplicação:
+   Página 2 | Módulo 1
+
+   Componentes:
+   - Seletor da dimensão analisada (sexo / faixa etária);
+   - Gráfico de áreas empilhadas em percentual;
+   - Legenda dinâmica das categorias;
+   - Nota metodológica sobre a referência de contagem.
+
+   Observação:
+   O ano de referência não controla este módulo. Ele permanece global para
+   marcar os gráficos de desempenho dos Módulos 2 e 4.
+   ===================================================================== */
+
+/* 1.1 — Estrutura de uma coluna para o gráfico temporal em largura integral. */
+.p2-composicao-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* 1.2 — Seletor da dimensão apresentada no gráfico. */
+.p2-composicao-controles {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    min-width: 0;
+    margin: 0 0 2px;
+}
+
+.p2-composicao-label {
+    display: block;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.p2-dimensao-composicao-radio {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    color: #334155;
+    font-size: 12px;
+}
+
+/* 1.3 — Gráfico de áreas empilhadas e nota metodológica. */
+.p2-grafico-composicao {
+    width: 100%;
+    min-width: 0;
+}
+
+.p2-composicao-nota {
+    margin-top: 2px;
+}
+
+
+/* Módulos 02 e 03 — desempenho por sexo e por faixa etária, em 5/7 + 2/7. */
+.p2-desempenho-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.p2-desempenho-grid > section {
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.p2-desempenho-grid .dash-graph {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 980px) {
+    .p2-desempenho-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* Módulo 04 — disciplina e intervalo efetivo da série, visíveis sem depender
+   da leitura dos filtros globais. O período dos KPIs continua indicado nos cards. */
+.p2-dependencia-contexto {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+
+.p2-contexto-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 5px 10px;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* =====================================================================
+   MÓDULO 04 — DESEMPENHO POR DEPENDÊNCIA ADMINISTRATIVA
+
+   Responsabilidade:
+   Organizar os três KPIs de desempenho e o gráfico histórico de médias.
+
+   Aplicação:
+   Página 2 | Módulo 4
+
+   Componentes:
+   - Grupo único de KPIs: média pública, média privada e gap;
+   - Cabeçalho e legenda externa do gráfico;
+   - Gráfico de linhas em largura integral;
+   - Nota metodológica inferior.
+
+   Observação:
+   A composição/participação por rede foi retirada deste módulo porque já
+   está apresentada no Módulo 3 da Página 1.
+   ===================================================================== */
+
+/* 4.1 — Grupo único com os indicadores de desempenho. */
+.p2-kpis-dependencia {
+    display: block;
+    width: 100%;
+    margin: 2px 0 18px;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+.p2-kpi-grupo-titulo {
+    margin: 0 0 9px 2px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.p2-kpi-grupo-cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+}
+
+.p2-kpi-grupo-cartoes > * {
+    min-width: 0;
+    min-height: 96px;
+    padding: 10px 12px !important;
+    box-sizing: border-box;
+}
+
+.p2-kpi-grupo-cartoes > * > div:first-child {
+    font-size: 10px !important;
+    line-height: 1.25;
+}
+
+.p2-kpi-grupo-cartoes > * > div:nth-child(2) {
+    margin-top: 5px !important;
+    font-size: 22px !important;
+    line-height: 1.1;
+}
+
+.p2-kpi-grupo-cartoes > * > div:nth-child(3) {
+    margin-top: 4px !important;
+    font-size: 9px !important;
+    line-height: 1.25;
+}
+
+/* 4.2 — Área única do gráfico, ocupando toda a largura do módulo. */
+.p2-dependencia-conteudo,
+.p2-dependencia-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    overflow: visible;
+}
+
+.p2-dependencia-grafico-cabecalho {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 66px;
+    padding: 2px 2px 8px;
+    box-sizing: border-box;
+}
+
+.p2-dependencia-grafico-titulo {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.p2-dependencia-grafico-subtitulo {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+/* 4.3 — Legenda externa das quatro dependências administrativas. */
+.p2-dependencia-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px 14px;
+    min-height: 17px;
+    color: #475569;
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+.p2-dependencia-legenda-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* 4.3.1 — Chave visual para identificar a escala histórica harmonizada. */
+.p2-serie-historica-legenda {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.p2-serie-historica-amostra {
+    display: inline-block;
+    width: 19px;
+    height: 0;
+    border-top: 2px dashed #64748b;
+    flex: 0 0 auto;
+}
+
+.p2-dependencia-amostra {
+    display: inline-block;
+    flex: 0 0 auto;
+    position: relative;
+}
+
+.p2-dependencia-amostra-linha {
+    width: 17px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.p2-dependencia-amostra-linha::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+/* 4.4 — Plot e nota metodológica em largura integral. */
+#p2-desempenho-dependencia {
+    width: 100%;
+    height: 420px !important;
+    min-height: 420px;
+}
+
+.p2-dependencia-nota {
+    min-height: 0;
+    margin-top: 8px !important;
+    line-height: 1.45 !important;
+    box-sizing: border-box;
+}
+
+@media (max-width: 720px) {
+    .p2-kpi-grupo-cartoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 460px) {
+    .p2-kpi-grupo-cartoes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .p2-dependencia-grafico-cabecalho {
+        min-height: 0;
+    }
+
+    #p2-desempenho-dependencia {
+        height: 380px !important;
+        min-height: 380px;
+    }
+}
+
+/* Cartões 02 e 03: mesma altura e notas alinhadas na base. */
+.p2-secao-sexo,
+.p2-secao-faixa {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100%;
+}
+
+.p2-secao-sexo .p2-secao-corpo,
+.p2-secao-faixa .p2-secao-corpo {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Cabeçalhos dos módulos 02 e 03: mesma reserva para título e subtítulo. */
+.p2-secao-sexo > div:first-child,
+.p2-secao-faixa > div:first-child {
+    min-height: 28px;
+    box-sizing: border-box;
+}
+
+.p2-secao-sexo > .p2-secao-subtitulo-pareado,
+.p2-secao-faixa > .p2-secao-subtitulo-pareado {
+    height: 42px;
+    min-height: 42px;
+    box-sizing: border-box;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+/* Módulo 02 — KPIs ocupam toda a largura; a disciplina é selecionada na barra global. */
+.p2-sexo-kpis-linha {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 8px;
+}
+
+#p2-kpis-sexo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    min-width: 0;
+    margin: 0;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > * {
+    min-width: 0;
+    min-height: 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 12px !important;
+    box-sizing: border-box;
+}
+
+/* Diferenciação discreta dos três indicadores, respeitando a paleta do projeto. */
+.p2-sexo-kpis-linha #p2-kpis-sexo > :nth-child(1) {
+    background: #fff1f7 !important;
+    border: 1px solid #f7c5df !important;
+    border-left: 4px solid #ff007f !important;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > :nth-child(2) {
+    background: #eef7fc !important;
+    border: 1px solid #c6e2f1 !important;
+    border-left: 4px solid #0072b2 !important;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > :nth-child(3) {
+    background: #f4f1fb !important;
+    border: 1px solid #ddd3f2 !important;
+    border-left: 4px solid #7a5195 !important;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > * > div:first-child {
+    font-size: 10px !important;
+    line-height: 1.2;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > :nth-child(1) > div:first-child::before {
+    content: "♀";
+    color: #ff007f;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > :nth-child(2) > div:first-child::before {
+    content: "♂";
+    color: #0072b2;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > :nth-child(3) > div:first-child::before {
+    content: "Δ";
+    color: #7a5195;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > * > div:nth-child(2) {
+    font-size: 22px !important;
+    line-height: 1.1;
+    margin-top: 4px !important;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo > * > div:nth-child(3) {
+    font-size: 9px !important;
+    line-height: 1.2;
+    margin-top: 3px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Cabeçalho editorial do gráfico: título à esquerda, legenda à direita. */
+.p2-sexo-grafico-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 28px;
+    margin: 2px 2px 0;
+}
+
+.p2-grafico-titulo {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.p2-grafico-legenda {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #475569;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.p2-legenda-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.p2-legenda-ponto {
+    display: inline-block;
+    width: 17px;
+    height: 3px;
+    border-radius: 2px;
+    position: relative;
+}
+
+.p2-legenda-ponto::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    top: -2px;
+    left: 5px;
+    background: inherit;
+}
+
+.p2-legenda-feminino { background: #ff007f; }
+.p2-legenda-masculino { background: #0072b2; }
+
+#p2-desempenho-sexo {
+    width: 100%;
+    height: 430px !important;
+    min-height: 430px;
+    flex: 0 0 430px;
+}
+
+/* Módulo 03: faixa informativa com a mesma altura dos controles/KPIs do módulo 02. */
+.p2-faixa-resumo {
+    display: flex;
+    flex: 0 0 84px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 84px;
+    min-height: 84px;
+    box-sizing: border-box;
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.p2-faixa-resumo-label {
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+}
+
+.p2-faixa-resumo-principal {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.p2-faixa-resumo-secundario {
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.25;
+}
+
+/* Títulos e legendas dos gráficos 02 e 03 ocupam a mesma faixa de 28 px. */
+.p2-sexo-grafico-cabecalho,
+.p2-faixa-grafico-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 28px;
+    min-height: 28px;
+    margin: 2px 2px 0;
+    box-sizing: border-box;
+}
+
+.p2-faixa-grafico-cabecalho .p2-grafico-titulo {
+    font-size: 13px;
+}
+
+.p2-faixa-legenda {
+    justify-content: flex-end;
+    min-height: 20px;
+    margin: 0 4px 0 0;
+    gap: 8px;
+    font-size: 10px;
+}
+
+/* As áreas plotadas têm a mesma altura e margens verticais. */
+.p2-faixa-corpo .dash-graph,
+#p2-desempenho-faixa {
+    width: 100%;
+    height: 430px !important;
+    min-height: 430px;
+    flex: 0 0 430px;
+}
+
+/* Notas inferiores: mesma altura e alinhamento pelo topo. */
+.p2-secao-sexo .p2-sexo-nota,
+.p2-secao-faixa .p2-faixa-nota {
+    height: 84px;
+    min-height: 84px;
+    flex: 0 0 84px;
+    box-sizing: border-box;
+    margin-top: auto !important;
+    padding-top: 4px;
+    line-height: 1.35 !important;
+}
+
+@media (max-width: 1200px) {
+    .p2-faixa-resumo {
+        height: 84px;
+        min-height: 84px;
+        flex-basis: 84px;
+    }
+}
+
+@media (max-width: 980px) {
+    .p2-secao-sexo,
+    .p2-secao-faixa {
+        min-height: 0;
+    }
+
+    .p2-faixa-resumo {
+        height: 84px;
+        min-height: 84px;
+        flex-basis: 84px;
+    }
+
+   #p2-kpis-sexo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    min-width: 0;
+    margin: 0;
+}
+
+.p2-sexo-kpis-linha #p2-kpis-sexo {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #p2-desempenho-sexo {
+        height: 430px !important;
+        min-height: 430px;
+        flex-basis: 430px;
+    }
+
+    .p2-faixa-corpo .dash-graph,
+    #p2-desempenho-faixa {
+        height: 430px !important;
+        min-height: 430px;
+        flex-basis: 430px;
+    }
+}
+
+@media (max-width: 640px) {
+    .p2-faixa-resumo {
+        height: 84px;
+        min-height: 84px;
+        flex-basis: 84px;
+    }
+
+    .p2-sexo-kpis-linha #p2-kpis-sexo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .p2-sexo-grafico-cabecalho,
+    .p2-faixa-grafico-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .p2-grafico-legenda {
+        justify-content: flex-start;
+    }
+
+    .p2-faixa-legenda {
+        justify-content: flex-start;
+    }
+}
+
+/* =====================================================================
+   BARRA GLOBAL DE FILTROS — PADRÃO VISUAL DA PÁGINA 03
+
+   A Página 2 mantém classes próprias (p2-), mas usa a mesma organização
+   e o mesmo comportamento responsivo do seletor segmentado da Página 3.
+   O ID funcional p2-disciplina permanece consumido pelos callbacks dos
+   Módulos 2, 3 e 4.
+   ===================================================================== */
+
+.p2-barra-controles {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns:
+        minmax(120px, .8fr)
+        minmax(190px, 1.25fr)
+        minmax(260px, 1.5fr)
+        minmax(130px, .8fr);
+    align-items: end;
+    gap: 12px;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 10px 22px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, .97);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .06);
+    backdrop-filter: blur(8px);
+}
+
+.p2-barra-controles .controle-prototipo > label {
+    display: block;
+    margin: 0 0 5px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.p2-segmented-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 5px;
+    overflow: hidden;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.p2-segmented-control label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    margin: 0;
+    padding: 7px 13px;
+    border-right: 1px solid #e5e9ef;
+    color: #536174;
+    background: #ffffff;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.p2-segmented-control label:last-child {
+    border-right: 0;
+}
+
+.p2-segmented-control label:has(input:checked) {
+    color: #ffffff;
+    background: #345995;
+    font-weight: 600;
+}
+
+.p2-segmented-control input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.p2-segmented-control label:focus-within {
+    z-index: 1;
+    outline: 2px solid #8fb5e8;
+    outline-offset: -2px;
+}
+
+.p2-global-disciplina {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-top: 0;
+}
+
+.p2-global-disciplina label {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 36px;
+    padding: 7px 8px;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Opção histórica exclusiva da Página 02: preserva legibilidade sem
+   alterar a ordem/largura dos cinco componentes comuns à Página 03. */
+.p2-global-disciplina label:last-child {
+    flex-grow: 1.8;
+    padding: 5px 7px;
+    font-size: 10px;
+    line-height: 1.15;
+    white-space: normal;
+}
+
+.p2-barra-controles .controle-prototipo:has(.p2-global-disciplina) > label {
+    margin-bottom: 5px;
+}
+
+@media (max-width: 980px) {
+    .p2-barra-controles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .p2-global-disciplina {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 560px) {
+    .p2-page-header {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+    }
+
+    .p2-page-year {
+        min-width: 0;
+        text-align: left;
+    }
+
+    .p2-barra-controles {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 9px 12px;
+    }
+
+    .p2-global-disciplina label {
+        flex: 1 1 30%;
+    }
+}
+
+
+
+/* ---------------------------------------------------------------------
+   AJUSTE ESTRUTURAL — LARGURA DO CONTEÚDO P2
+   Alinha a barra de filtros e o conteúdo ao container compartilhado.
+   --------------------------------------------------------------------- */
+.dash-app-container:has(.p2-barra-controles) {
+    width: 100%;
+    max-width: 1600px;
+    box-sizing: border-box;
+}
+
+.dash-app-container .p2-barra-controles {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.dash-app-container #p2-conteudo {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}
